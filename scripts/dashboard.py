@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+DATA.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT))
 from tsys import trading_mode
 DEMO_DIR = Path.home() / "Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/MT5Demo/MQL5/Files"   # demo terminal (portable). The live terminal is Program Files, chosen via Agents account.
