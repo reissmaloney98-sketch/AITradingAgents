@@ -2,6 +2,9 @@
 
 Dates are from file timestamps on the MacBook. The project had no Git history before 2026-12-01.
 
+## 2026-12-01 — Antigravity sync setup
+- Added `GEMINI.md` with Antigravity project rules (`git pull` before work, paper/demo mode & risk-engine safety rules, secret protection, `pytest` verification, and push-to-GitHub sync workflow).
+
 ## 2026-12-01 — GitHub migration prep
 - Extended `.gitignore` (original rules kept): secrets (`.env.*`, `*.session`), OS junk, `site/node_modules/`, `site/.netlify/`, logs, triggers, `videos/`, old backups (`*.tgz`, `backups/`).
 - Added `.gitattributes` (LF line endings; `.ps1` CRLF; binaries marked).
