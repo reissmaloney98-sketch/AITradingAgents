@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Trading Agents | AI trading software for MT5 with a Telegram signal copier</title>
+<meta name="description" content="AI trading agents for MetaTrader 5: 17 agents that analyse markets and news, a Telegram MT5 trade copier, and a live AI trading dashboard. Every trade risk-checked. Demo first, live when you choose. From £79, one time.">
+<link rel="canonical" href="https://aitradingagents.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Trading Agents">
+<meta property="og:url" content="https://aitradingagents.dev/">
+<meta property="og:title" content="AI Trading Agents: your markets, your signals, your AI trading agents">
+<meta property="og:description" content="17 AI agents, a Telegram MT5 signal copier and the AI Trading Command Centre dashboard. Demo first. From £79, one time.">
+<meta property="og:image" content="https://aitradingagents.dev/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aitradingagents.dev/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"AI Trading Agents","url":"https://aitradingagents.dev/","email":"hello@aitradingagents.dev"},{"@type":"SoftwareApplication","name":"AI Trading Agents","applicationCategory":"FinanceApplication","operatingSystem":"macOS, Windows","description":"AI trading agents and a Telegram signal copier for MetaTrader 5, with a live AI trading dashboard and a hard risk engine.","offers":[{"@type":"Offer","name":"Signal Copier","price":"79","priceCurrency":"GBP","url":"https://aitradingagents.dev/pricing.html"},{"@type":"Offer","name":"AI Agents","price":"199","priceCurrency":"GBP","url":"https://aitradingagents.dev/pricing.html"},{"@type":"Offer","name":"All-in-One","price":"249","priceCurrency":"GBP","url":"https://aitradingagents.dev/pricing.html"}]}]}</script>
+<meta name="theme-color" content="#07100d">
+<style>
+:root{--bg:#07100d;--panel:#0d1a15;--line:#1d3329;--ink:#e6f4ee;--mut:#93ada2;--g:#46d39a;--a:#f2b84b;--r:#ff6b6b;--b:#58b6ff}
+@media(prefers-color-scheme:light){:root:not([data-force]){}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#0f2a20 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--g),var(--b),var(--a),var(--g));display:inline-block}
+nav a.btn{font-size:14px}
+.btn{display:inline-block;background:var(--g);color:#04110b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:56px 0 40px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--g);border-radius:99px;padding:4px 14px;font-size:13px;margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--g)}
+.lead{color:var(--mut);font-size:clamp(17px,2.4vw,20px);max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:680px;margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{width:30px;height:30px;border-radius:50%;background:#12291f;color:var(--g);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #12241c}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.flow svg{min-width:720px;width:100%;height:auto;display:block}
+.two{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.risk{background:#1a1410;border:1px solid #4a3a1c;border-radius:14px;padding:18px;color:#e9d9b5;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+input[type=email],input[type=text],select,textarea{flex:1 1 260px;max-width:360px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font-size:16px;font-family:inherit}
+textarea{max-width:560px;flex-basis:100%;min-height:72px;resize:vertical}
+.wl-form{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.wl-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wl-row>*{flex:1 1 240px;max-width:none;margin:0}
+.wl-consent{display:flex;align-items:flex-start;gap:9px;text-align:left;color:var(--mut);font-size:13px;max-width:560px;margin:0 auto}
+.wl-consent input{margin-top:3px}
+.contact-banner{background:linear-gradient(90deg,rgba(39,230,255,.16),rgba(139,92,255,.16));border-bottom:1px solid rgba(39,230,255,.3);text-align:center;padding:14px 14px;font-size:15px;color:var(--ink)}
+.contact-banner strong{font-weight:800}
+.contact-banner a{color:#7eeeff;font-weight:800;text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:#12291f;color:var(--g);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+.trustbar{max-width:980px;margin:18px auto 0;padding:0 16px}
+.trustbar .tb{border:1px solid rgba(39,230,255,.3);background:rgba(10,14,30,.6);border-radius:16px;padding:16px 18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.trustbar .tb b{display:block;color:#8ff1ff;font-size:14px;margin-bottom:2px}
+.trustbar .tb span{color:var(--mut);font-size:13px;line-height:1.45}
+.trustbar .tbh{grid-column:1/-1;font-weight:800;color:var(--ink);font-size:15px}
+.d1card{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center;border:1px solid rgba(61,220,151,.3);border-radius:20px;padding:28px;background:radial-gradient(600px 260px at 15% 0,rgba(61,220,151,.14),transparent 70%),linear-gradient(160deg,rgba(24,30,58,.72),rgba(10,13,28,.66))}
+.d1tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.d1chip{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:99px;color:#8ff1ff;border:1px solid rgba(39,230,255,.4);background:rgba(39,230,255,.08)}.d1chip.ok{color:#9ff0c8;border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+.d1big{font:900 clamp(52px,9vw,88px)/1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.04em;color:#3ddc97;text-shadow:0 0 40px rgba(61,220,151,.35);margin:6px 0 4px}
+.d1lab{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.d1card p{color:#c6cdec;margin:0 0 16px}.d1note{font-size:13px;color:#c9b98f !important}
+.d1r img{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;border-radius:14px;border:1px solid rgba(130,150,255,.2)}
+@media(max-width:820px){.d1card{grid-template-columns:1fr;padding:22px}.d1r img{max-width:260px}}
+.dskonly{}@media(max-width:820px){.navlink.dskonly{display:none}}
+.steps5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+@media (max-width:600px){
+ .hero .cta{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+ .hero .cta .btn{text-align:center}
+ nav{flex-wrap:nowrap !important;gap:10px;padding:14px 0 !important;align-items:center}
+ nav .logo{font-size:11px;letter-spacing:.14em;gap:8px;min-width:0}
+ nav .logo svg{width:28px;height:28px;flex:none}
+ nav .btn{padding:9px 12px !important;font-size:12px !important;white-space:nowrap;line-height:1.2;flex:none}
+ .contact-banner{padding:14px 16px !important;font-size:14px;line-height:1.45}
+ .trustbar{padding:0 14px;margin-top:16px}
+ .trustbar .tb{grid-template-columns:1fr;padding:16px;gap:14px;border-radius:14px}
+ .trustbar .tbh{font-size:15px;line-height:1.35}
+ .trustbar .tb b{font-size:14px;margin-bottom:3px}
+ .trustbar .tb span{font-size:13px;line-height:1.45}
+ .trustbar .tb a{word-break:break-all}
+}
+</style>
+<link rel="stylesheet" href="/theme.css"></head>
+<body>
+<div id="soonbar" style="background:linear-gradient(90deg,#f5c26b,#ffdf9e);color:#1a1205;text-align:center;padding:10px 14px;font:800 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase">Early access · available now</div>
+
+<div id="demobar" style="background:linear-gradient(90deg,rgba(39,230,255,.14),rgba(139,92,255,.14));border-bottom:1px solid rgba(39,230,255,.3);text-align:center;padding:10px 14px;font-size:14px;color:#dff7ff"><strong style="color:#7eeeff">Demo first.</strong> Set it up on a demo account, watch the agents work, then link your live account with the included live copier add-on once you're happy.</div>
+
+<div class="contact-banner"><strong>Contact us anytime</strong> if you want to discuss anything or need help — <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a></div>
+
+<div class="wrap">
+<nav><div class="logo"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#27e6ff"/><stop offset=".55" stop-color="#6a8bff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" stroke="url(#lg)" stroke-width="2.4" fill="rgba(39,230,255,.06)"/><path d="M14 33 24 13l10 20M18 27h12" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="13" r="3.2" fill="#f5c26b"/><circle cx="14" cy="33" r="2" fill="#27e6ff"/><circle cx="34" cy="33" r="2" fill="#8b5cff"/></svg><span><b>AI</b> Trading Agents</span></div><span style="display:flex;align-items:center"><a class="navlink dskonly" href="#how">How it works</a><a class="navlink dskonly" href="#faq">FAQ</a><a class="navlink" href="/results.html"><span class="dsk">Trading </span>Results</a><a class="navlink" href="/partners.html">Creators<span class="dsk"> &amp; Partnerships</span></a><a class="btn ghost" href="/pricing.html">Pricing &amp; early access</a></span></nav>
+
+<header class="hero">
+<div class="tag">Demo first · Live when you're ready · MetaTrader 5 · Telegram signals</div>
+<h1>Your markets. Your signals. <em>Your AI trading agents.</em></h1>
+<p class="lead lead-short">17 AI agents analyse the markets and the news, a Telegram copier turns your channels' signals into MT5 trades in seconds, and one live dashboard shows every decision. Every trade is risk-checked and protected by a stop loss and take profit. Runs on your own computer. Demo first, live when you choose.</p>
+<div class="cta"><a class="btn" href="/pricing.html">Get started, from £79</a><a class="btn ghost" href="#dashboards">Explore the platform</a><a class="btn ghost" href="#how">View how it works</a></div>
+<div class="note">Trading is risky. No profit is promised or implied. See the risk warning below.</div>
+<div class="stats"><div class="stat"><b>17</b><small>AI agents: 12 + a 5-agent news desk</small></div><div class="stat"><b>9+</b><small>Safety layers</small></div><div class="stat"><b>100%</b><small>Orders protected by SL/TP</small></div><div class="stat"><b>24/7</b><small>Watching your channels</small></div></div>
+</header>
+<div class="trustbar"><div class="tb">
+<div class="tbh">Why you can trust us: check every claim yourself</div>
+<div><b>Paid straight to our wallet</b><span>Pay USDT on Solana to our public address. Anyone can look it up and verify every payment on Solscan.</span></div>
+<div><b>Every payment checked by hand</b><span>We confirm each transaction on-chain before we send anything, and email you when it is done.</span></div>
+<div><b>Clear refund policy</b><span>Our refund terms are published in full before you pay, not hidden in fine print.</span></div>
+<div><b>A real person to contact</b><span>Questions? Email <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a> and we will reply.</span></div>
+</div></div>
+<div class="marq"><div><span>Scanner agent</span><span>Technical agent</span><span>Volume agent</span><span>Strategy agent</span><span>AI reviewer</span><span>Position sizer</span><span>Risk engine</span><span>Telegram copier</span><span>Market Intelligence</span><span>Command Centre</span><span>MT5 execution</span><span>Kill switch</span><span>Demo first</span><span>Scanner agent</span><span>Technical agent</span><span>Volume agent</span><span>Strategy agent</span><span>AI reviewer</span><span>Position sizer</span><span>Risk engine</span><span>Telegram copier</span><span>Market Intelligence</span><span>Command Centre</span><span>MT5 execution</span><span>Kill switch</span><span>Demo first</span></div></div>
+
+<section id="day1" class="d1">
+<div class="d1card">
+<div class="d1l"><div class="d1tags"><span class="d1chip">Demo account</span><span class="d1chip ok">First day completed</span></div>
+<h2>Day 1: our AI agents are live.</h2>
+<div class="d1big">+£39.44</div><div class="d1lab">Day 1 profit · Gold (XAUUSD) · MT5 demo account</div>
+<p>Our AI Trading Agents completed their first day of demo trading on Gold, recording £39.44 in profit from five closed trades: demo balance £1,000.00 to £1,039.44. It's the start of our public results record, with every trade, screenshot and video update on the results page.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn" href="/results.html">See the trading results</a><a class="btn ghost" href="/results.html#history">Every trade</a></div>
+<p class="d1note">Demo account, virtual money. Not customer earnings and not a guarantee of future results. Live trading results are coming soon.</p></div>
+<a class="d1r" href="/results.html#day1"><img src="/results/day1-mt5-history.webp" width="880" height="980" loading="lazy" alt="MT5 demo account history for Day 1: five XAUUSD trades, profit 39.44, balance 1,039.44"></a>
+</div>
+</section>
+
+<section id="features">
+<h2>Everything in one AI trading platform</h2>
+<p class="sub">Three tools that usually come from three different places, working together on your own computer. Every feature below is in the current release.</p>
+<div class="grid sp">
+<div class="card"><h3>Autonomous AI trading agents</h3><p>A 12-agent team scans the markets, analyses trend and volume, has an AI reviewer challenge every idea, sizes it and places it. No per-trade approval needed.</p></div>
+<div class="card"><h3>Automated MT5 trading</h3><p>Orders go straight into MetaTrader 5 through an Expert Advisor, each with its stop loss and take profit attached. Any MT5 broker.</p></div>
+<div class="card"><h3>Telegram signal copier</h3><p>Reads the channels you choose and opens the trade within seconds: entry, stop loss and up to four take profits. Follows updates, breakeven and closes.</p></div>
+<div class="card"><h3>Real-time market intelligence</h3><p>A five-agent news desk reads a live market-news feed, works out which markets each story touches, researches it and decides whether to trade.</p></div>
+<div class="card"><h3>AI-powered monitoring</h3><p>See every agent's status, task and reasoning live, plus the message network between them, signals, decisions and why any trade was blocked.</p></div>
+<div class="card"><h3>Demo and live, one click</h3><p>Start on a demo account. The Agents account button moves the agents to your live account once you type LIVE and unlock live in MetaTrader. Back to demo instantly.</p></div>
+<div class="card"><h3>Two dashboards</h3><p>The AI Trading Command Centre or the Classic Agent Floor. Switch from the Layout button any time; both show the same live data.</p></div>
+<div class="card"><h3>Central trading control</h3><p>The Trading switch runs the copier only, the agents only, or both (All-in-One). Risk limits, kill switch and panels, all from your dashboard.</p></div>
+<div class="card"><h3>Partner programme</h3><p>Creators and communities earn tiered commission on every confirmed sale they refer. <a href="/partners.html">See the partner programme</a>.</p></div>
+</div>
+</section>
+
+<section id="dashboards">
+<h2>The AI Trading Command Centre</h2>
+<p class="sub">One screen for the whole operation. Live market chart, every agent's status and reasoning, the shared-intelligence network pulsing with real messages, the news desk, risk exposure, open positions and results. Prefer the original? The <strong>Classic Agent Floor</strong> is one click away.</p>
+<figure class="card shot" style="padding:10px;margin:0">
+<video controls autoplay muted loop playsinline preload="metadata" poster="/command-centre-poster.webp" width="1280" height="720" aria-label="Walkthrough of the AI Trading Command Centre: agents working a trade, scrolling to the message bus, open positions and results, then the Panels chooser, the Trading switch and the Agents account Demo and Live button" style="width:100%;height:auto;border-radius:10px;display:block;background:#05070b"><source src="/command-centre-demo.mp4" type="video/mp4">Your browser can't play this video.</video>
+<figcaption style="margin:10px 4px 2px;font-size:13px;color:var(--mut)">Watch the whole dashboard work: the agents scan, debate and size a trade, then scroll down to the message bus, signals, open positions and results. Then the Panels chooser, the <strong>Trading switch</strong> (Copier only, Agents only or Both) and the <strong>Agents account</strong> button (Demo, or Live after you type LIVE). <strong>Recorded from the built-in sample run: simulated data, nothing is traded, not a real or past result.</strong></figcaption>
+</figure>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Every agent, live</h3><p>Each agent shows what it is doing right now and why: scanning, analysing, sizing, blocking or placing. Nothing happens off screen.</p></div>
+<div class="card"><h3>Shared intelligence network</h3><p>Watch ideas pass between agents as pulses on the network, from signal to research to risk to the order in MT5.</p></div>
+<div class="card"><h3>Agents account: Demo or Live</h3><p>One button moves the agents between your demo and live account. Live needs you to type <strong>LIVE</strong>, and it stays locked until your live MT5 is set up. Switching back to Demo is instant. Open trades keep their stop loss and take profit.</p></div>
+<div class="card"><h3>Trading switch</h3><p>All-in-One owners choose <strong>Copier only</strong>, <strong>Agents only</strong> or <strong>Both</strong> with one click. Switching off stops new trades; open trades stay protected and managed.</p></div>
+<div class="card"><h3>Private by design</h3><p>The dashboard runs on your own computer and only shows on it. On the move, every trade also appears in the MT5 app on your phone.</p></div>
+</div>
+</section>
+
+<section id="demo">
+<h2>Watch it work</h2>
+<p class="sub">A 90-second walkthrough of the Agent Floor handling eight example gold trades: the signal arrives, the agents read, size and check it, a protected order goes in, and each trade closes at its target or its stop.</p>
+<div class="card" style="padding:12px">
+<video controls preload="metadata" poster="poster.jpg" playsinline style="width:100%;border-radius:10px;display:block;background:#000"><source src="agent-floor-demo.mp4" type="video/mp4">Your browser can't play this video.</video>
+<p style="margin:10px 4px 2px;font-size:13px;color:var(--mut)"><strong>Scripted simulation using example data on a demo setup.</strong> The trades and outcomes were written for this demonstration to show how the agents work. No profit or loss figures are shown, it is not a real or past result, and it is not a prediction of what you will make or lose.</p>
+</div>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<p class="sub">From purchase to a running system in five steps. The manual covers each one on Mac and Windows, with no coding.</p>
+<div class="grid steps5">
+<div class="card"><div class="num">1</div><h3>Choose your package</h3><p>Pay once by crypto. Your download link, licence and manual arrive by email, usually within 30 to 60 minutes.</p></div>
+<div class="card"><div class="num">2</div><h3>Connect your trading</h3><p>Install with one command, add the MT5 add-ons to a demo account, and optionally link the Telegram channels you follow.</p></div>
+<div class="card"><div class="num">3</div><h3>Configure agents and copier</h3><p>Set your risk per trade and limits, pick your markets and channels, and choose copier, agents or both.</p></div>
+<div class="card"><div class="num">4</div><h3>Monitor the dashboard</h3><p>Watch every agent, signal, news story, decision and position live in the Command Centre or Classic layout.</p></div>
+<div class="card"><div class="num">5</div><h3>Manage from one place</h3><p>Switch demo or live, turn the copier or agents on and off, and stop new orders instantly, without touching code.</p></div>
+</div>
+<p class="sub" style="margin-top:22px">Inside, each idea passes the same safety chain before it reaches MT5. If any step says no, the trade is refused.</p>
+<div class="flow" style="margin-top:22px" aria-label="Signal to trade flow">
+<svg viewBox="0 0 760 90" role="img"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#46d39a"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="12" text-anchor="middle" fill="#e6f4ee">
+<rect x="4" y="22" width="96" height="46" rx="9" fill="#0a1511" stroke="#1d3329"/><text x="52" y="49">Signal / Scan</text>
+<rect x="132" y="22" width="96" height="46" rx="9" fill="#0a1511" stroke="#1d3329"/><text x="180" y="49">Check</text>
+<rect x="260" y="22" width="96" height="46" rx="9" fill="#0a1511" stroke="#58b6ff"/><text x="308" y="49">AI review</text>
+<rect x="388" y="22" width="96" height="46" rx="9" fill="#0a1511" stroke="#1d3329"/><text x="436" y="49">Size</text>
+<rect x="516" y="22" width="96" height="46" rx="9" fill="#0a1511" stroke="#f2b84b"/><text x="564" y="49">Risk engine</text>
+<rect x="644" y="22" width="108" height="46" rx="9" fill="#0a1511" stroke="#46d39a"/><text x="698" y="49">Trade placed</text>
+<g stroke="#46d39a" stroke-width="2" marker-end="url(#ar)"><line x1="100" y1="45" x2="130" y2="45"/><line x1="228" y1="45" x2="258" y2="45"/><line x1="356" y1="45" x2="386" y2="45"/><line x1="484" y1="45" x2="514" y2="45"/><line x1="612" y1="45" x2="642" y2="45"/></g></g></svg>
+</div>
+</section>
+
+<section id="agents">
+<h2>Meet the 12 agents</h2>
+<p class="sub">Every agent has one job and does it on its own, then hands the idea on. You can watch each one in the Command Centre or on the Agent Floor as it works. The five-agent news desk is <a href="#news">below</a>.</p>
+<div class="grid"><div class="card" style="border-top:2px solid #f2b84b"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#f2b84b;box-shadow:0 0 14px #f2b84b"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">01 · Price feed</span></div><h3>Tick</h3><p>Watches live prices and spreads straight from your MT5, so every other agent works from the same up-to-date numbers.</p></div><div class="card" style="border-top:2px solid #27e6ff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#27e6ff;box-shadow:0 0 14px #27e6ff"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">02 · Market scanner</span></div><h3>Scout</h3><p>Sweeps the markets you choose looking for setups worth a closer look, and hands the shortlist to the analysts.</p></div><div class="card" style="border-top:2px solid #8b5cff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#8b5cff;box-shadow:0 0 14px #8b5cff"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">03 · Technical analyst</span></div><h3>Chip</h3><p>Reads the chart: trend, key levels, momentum and structure, and says whether the picture supports the idea.</p></div><div class="card" style="border-top:2px solid #f2b84b"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#f2b84b;box-shadow:0 0 14px #f2b84b"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">04 · Volume analyst</span></div><h3>Boom</h3><p>Checks participation and activity behind a move, to tell a real push from a thin one.</p></div><div class="card" style="border-top:2px solid #ff8fc2"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#ff8fc2;box-shadow:0 0 14px #ff8fc2"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">05 · Strategy</span></div><h3>Maverick</h3><p>Turns the findings into a concrete plan with entry, stop loss and take profit using the built-in breakout strategy.</p></div><div class="card" style="border-top:2px solid #58b6ff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#58b6ff;box-shadow:0 0 14px #58b6ff"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">06 · Channel listener</span></div><h3>Chatty</h3><p>Listens to the Telegram channels you pick in real time, including their updates, close calls and commentary.</p></div><div class="card" style="border-top:2px solid #27e6ff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#27e6ff;box-shadow:0 0 14px #27e6ff"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">07 · Signal reader</span></div><h3>Parsley</h3><p>Reads each post like a trader would and pulls out the symbol, direction, entry, stop, targets and any update or close.</p></div><div class="card" style="border-top:2px solid #58b6ff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#58b6ff;box-shadow:0 0 14px #58b6ff"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">08 · AI reviewer</span></div><h3>Sage</h3><p>An AI that challenges every idea, whether from a channel or from the team, and must answer with reasons before it can pass.</p></div><div class="card" style="border-top:2px solid #b58cff"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#b58cff;box-shadow:0 0 14px #b58cff"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">09 · Position sizer</span></div><h3>Pip</h3><p>Does the maths: sets the lot size so the loss at your stop is the risk percentage you chose.</p></div><div class="card" style="border-top:2px solid #ff6b6b"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 14px #ff6b6b"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">10 · Risk engine</span></div><h3>Sarge</h3><p>Applies your hard limits: risk per trade, total exposure, open positions, spread and a kill switch. Has the power to say no.</p></div><div class="card" style="border-top:2px solid #f5c26b"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#f5c26b;box-shadow:0 0 14px #f5c26b"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">11 · Final sign-off</span></div><h3>Gate</h3><p>The last check that everything lines up before an order is released. Nothing goes through without it.</p></div><div class="card" style="border-top:2px solid #46d39a"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:12px;height:12px;border-radius:50%;background:#46d39a;box-shadow:0 0 14px #46d39a"></span><span style="font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">12 · Executor</span></div><h3>Bolt</h3><p>Places the order in MT5 with its stop loss and take profit, then manages updates and closes it when told.</p></div></div>
+</section>
+
+<section id="chatintel">
+<h2>How it reads the group chats</h2>
+<p class="sub">The channels you follow are more than a trigger. The team reads them like a trader would.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Listen</h3><p><strong>Chatty</strong> follows the channels you choose, live, and picks up every new post.</p></div>
+<div class="card"><div class="num">2</div><h3>Understand</h3><p><strong>Parsley</strong> turns each message into structured data: symbol, direction, entry, stop, targets, and drops anything that isn't a clear trade.</p></div>
+<div class="card"><div class="num">3</div><h3>Weigh up</h3><p>The analysts check the idea against price, trend and volume. <strong>Sage</strong> challenges it and must give reasons before it can pass.</p><p style="margin-top:8px"><span class="pill">Planned</span> Using channel commentary as extra context for the reviewer is not included yet.</p></div>
+<div class="card"><div class="num">4</div><h3>Protect and act</h3><p><strong>Pip</strong> sizes it, <strong>Sarge</strong> and <strong>Gate</strong> check it against your limits, and <strong>Bolt</strong> places it in MT5 straight away, with its stop loss and take profit. The agents trade your demo account until you open the live locks (see below).</p></div>
+</div>
+</section>
+
+<section id="news">
+<h2>Autonomous Market Intelligence: a news desk that trades</h2>
+<p class="sub">A five-agent desk reads a public market-news feed in real time. When a story moves markets, it researches it, argues it out and decides, all inside fixed limits you set.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Read</h3><p><strong>Market Intelligence</strong> picks up each new story within seconds and works out which markets it touches.</p></div>
+<div class="card"><div class="num">2</div><h3>Research</h3><p>The <strong>Forex</strong>, <strong>Crypto</strong> and <strong>Fundamental</strong> desks check price, trend and whether the news is already priced in.</p></div>
+<div class="card"><div class="num">3</div><h3>Decide</h3><p><strong>Chief Trading</strong> gives a second opinion. Then the same sizer and risk engine as every other trade have the final say.</p></div>
+<div class="card"><div class="num">4</div><h3>Manage and learn</h3><p>It moves stops to breakeven, locks in profit and exits on time, and scores every call it makes so you can see what works.</p></div>
+</div>
+<p class="note">Its own limits are fixed while it runs: risk per trade, max trades a day, max open positions, a daily loss stop and a drawdown stop. It starts on demo, and live is a separate step you switch on yourself. News trading is fast and risky, and no profit is promised.</p>
+</section>
+
+<section>
+<h2>Follow Telegram signal channels</h2>
+<p class="sub">The agents read the channels you choose, in real time, and turn each clear new trade post into a trade. The agents place these trades on your demo account, or on your live account once you have opened the live locks. The included live copier add-on is a faster, simpler route that opens trades on your MT5 account within seconds, and follows the trader's updates and closes.</p>
+<div class="two">
+<ul class="tick">
+<li>Understands posts: direction, entry zone, stop loss, up to four take profits, and the symbol</li>
+<li>Linked straight to your MT5: opens the trade within seconds of the signal appearing, no manual clicking</li>
+<li>Live copier add-on: follows the trader's stop and target updates, moves to breakeven, and closes when the trader posts a clear close</li>
+<li>Missing stop or target? Safe defaults are applied. Every trade carries a stop loss and take profit</li>
+<li>Entry-drift guard: if price has already run too far from the signal, the trade is skipped instead of chased</li>
+<li>Skips stale posts, recaps, results, pending orders and chat. </li>
+<li>Logs the reason for every skip, so nothing is a mystery</li>
+</ul>
+<div class="card"><h3>It fills the gaps</h3><p>Missing a stop loss? The system adds its own, 0.5% from entry. Missing a take profit? It adds one at 1.5 times the stop distance. Levels given by the channel always take priority. A trade is never placed unprotected.</p></div>
+</div>
+</section>
+
+<section id="always-on">
+<h2>Always on, with instant entry</h2>
+<p class="sub">Once your channels are linked, the system does the watching for you. Here is where it can run, what you see on your phone, and why instant entry matters.</p>
+<div class="grid">
+<div class="card"><h3>On your laptop</h3><p>Run it on a Mac (through Terminal) or a Windows PC. It needs the computer to stay on, awake and online with MetaTrader 5 open, so it suits you if you are at your desk or can leave the machine running while you are out.</p></div>
+<div class="card"><h3>Or in the cloud</h3><p>Run the same software on an always-on cloud computer, such as a Windows VPS, set up the same way. Then you can close your own laptop: the channel bot keeps reading the channels and opening and closing trades, and the agents keep analysing the markets. You rent the cloud computer yourself; we do not host it for you.</p></div>
+<div class="card"><h3>Watch it from your phone</h3><p>Log in to the same account in the MT5 mobile app and every trade, demo or live, appears there, with MT5's own trade alerts if you switch them on. Adjust a stop or close a trade by hand whenever you like, or leave the agents and the channel bot to manage it. A manual change can be overwritten by the channel's next update, so decide who is in charge of each trade.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Instant entry, no human delay</h3>
+<p>The moment a signal lands in the channel, the bot reads it and sends the order to MT5, with the stop loss and take profit already attached. There is no reading, typing or double-checking by hand, so entry is automatic and instant, typically within seconds of the post. A person copying the same trade has to read it, work out the direction and type in the entry, stop and targets, and the price keeps moving through every step. The bot removes that delay, which puts your entry as close to the trader's entry as an automated system can.</p>
+<p style="margin-top:10px">Being fast is not the same as being right. Spread, slippage and fast markets still apply, the entry-drift guard skips the trade if price has already run too far, and a quicker entry does not make a channel's call profitable. No profit is promised.</p></div>
+</section>
+
+<section>
+<h2>Agents that find their own trades</h2>
+<p class="sub">Not only a copier. A separate lane scans the market for breakouts and unusual moves, checks trend and volume, then proposes a trade with entry, stop and target.</p>
+<div class="grid">
+<div class="card"><h3>Market Scanner</h3><p>Breakouts, unusual moves against normal range, trend changes.</p></div>
+<div class="card"><h3>Technical &amp; Volume</h3><p>Trend, levels and momentum on several timeframes; buying and selling pressure.</p></div>
+<div class="card"><h3>AI Reviewer (Claude)</h3><p>Challenges every idea and must back it with evidence. If it can't answer, the answer is no.</p></div>
+</div>
+<p class="sub" style="margin-top:20px">Signal history from channels you follow can be replayed and measured, so you see which sources actually perform before you trust them. In our own tests, some channels were roughly break-even and some were unusable. The tool is built to tell you that, not hide it.</p>
+</section>
+
+<section>
+<h2>A risk engine that can say no</h2>
+<p class="sub">Plain code, no AI. The AI cannot override it.</p>
+<div class="grid">
+<div class="card"><h3>Risk per trade</h3><p>Capped, default 0.5%, never above your limit.</p></div>
+<div class="card"><h3>Total exposure</h3><p>Open risk capped at 5%; max 3 positions, max 2 per currency.</p></div>
+<div class="card"><h3>Guards</h3><p>Leverage cap, spread guard and entry-drift guard.</p></div>
+<div class="card"><h3>Mandatory protection</h3><p>Stop loss and take profit on every trade.</p></div>
+<div class="card"><h3>Kill switch</h3><p>One command stops all new orders instantly.</p></div>
+<div class="card"><h3>Fail-safe</h3><p>If any agent doesn't answer, the answer is no.</p></div>
+</div>
+</section>
+
+<section id="live">
+<h2>Link the agents to a live account, with ease</h2>
+<p class="sub">Start on a demo account and judge the agents with virtual money. When you've watched them for weeks and you trust what you see, move the same agents to your live MT5 account with the Agents account button. No code to write and nothing extra to install.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Demo first</h3><p>Run the agents on a demo account and see exactly how they decide. Nothing can go live by accident.</p></div>
+<div class="card"><div class="num">2</div><h3>Two locks, then live</h3><p>A live account stays locked until you open two safety locks yourself: type <strong>LIVE</strong> on the dashboard's Agents account button (or in your settings file), and switch on <strong>AllowLive</strong> inside MetaTrader. The manual walks you through it.</p></div>
+<div class="card"><div class="num">3</div><h3>Same checks on a real account</h3><p>A live trade goes through the same AI review, sizing and risk engine as a demo trade, and the kill switch stops every new order in one command.</p></div>
+</div>
+<p class="note">Live trading puts real money at risk and no profit is promised. Start with the smallest size and only use money you can afford to lose. See the <a href="/risk.html">risk warning</a>.</p>
+</section>
+
+<section id="train">
+<h2>Train the agents your way, or keep them as they are</h2>
+<p class="sub">Every rule the agents follow sits in plain, readable files on your own computer. Tune them to suit how you trade, or leave them exactly as shipped. Both are fine.</p>
+<div class="grid">
+<div class="card"><h3>Tune how they decide</h3><p>Change what the scanner looks for, the stop and target rules, the instructions the AI reviewer follows and every risk limit. Test a change on price history first, then on demo.</p></div>
+<div class="card"><h3>Add or change markets</h3><p>Gold, forex, indices, oil and crypto are on the default list. Add any other market your broker offers, or narrow the agents to just a few.</p></div>
+<div class="card"><h3>Or keep them as shipped</h3><p>The default setup is the one we keep running and testing. We email you when a new version is released, and you choose whether to update or stay on the version you have.</p></div>
+<div class="card"><h3>Tell us what you'd add</h3><p>Got an idea? Email <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a>. We read every suggestion and take it on board.</p></div>
+</div>
+<p class="note">"Training" here means tuning the agents' rules, instructions and limits yourself. They don't teach themselves from your trades, and how a change performs is down to you.</p>
+</section>
+
+<section>
+<h2>Two dashboards. Switch any time.</h2>
+<p class="sub">Both run on your own computer, read the same live data and update together. Pick the one you like from the <strong>Layout</strong> button; your choice is remembered.</p>
+<div class="two">
+<div class="card"><h3>AI Trading Command Centre <span class="pill">New</span></h3>
+<img src="/command-centre-phone.webp" width="780" height="1688" loading="lazy" alt="The Command Centre layout on a narrow screen" style="width:46%;max-width:220px;height:auto;border-radius:12px;float:right;margin:0 0 10px 12px">
+<ul class="tick"><li>Live market chart with your instruments</li><li>Every agent's status and reasoning</li><li>Agent network with real message pulses</li><li>Market Intelligence news desk panel</li><li>Risk exposure, positions and recent trades</li><li>Trading switch (All-in-One)</li><li>Rearrange and hide panels</li></ul></div>
+<div class="card"><h3>Classic Agent Floor</h3>
+<img src="/classic-floor.webp" width="1600" height="1000" loading="lazy" alt="The Classic Agent Floor dashboard during its sample run" style="width:100%;height:auto;border-radius:10px;margin-bottom:10px">
+<ul class="tick"><li>The original animated floor of agents</li><li>Watch each idea travel from signal to order</li><li>Win/loss leaderboard per source</li><li>Equity curve, AI spend and full log</li></ul></div>
+</div>
+<div class="two" style="margin-top:16px">
+<ul class="tick"><li>Built-in sample run on both, so you can see them work before connecting anything</li><li>See exactly why a trade was blocked</li><li>Track results per source: your channels, the agents' own strategy and the news desk</li></ul>
+<ul class="tick"><li>Demo first. Going live is a separate, deliberate step you switch on yourself</li><li>Your keys and account stay on your machine</li><li>Monthly AI spend cap so costs never surprise you</li></ul>
+</div>
+<p class="note">Screens show the built-in sample run with simulated data. Not a real or past result.</p>
+</section>
+
+<section id="why">
+<h2>Why choose AI Trading Agents?</h2>
+<p class="sub">Most traders stitch together a signal bot, a separate copier, news alerts and a spreadsheet. Here they share one risk engine and one screen.</p>
+<div class="grid">
+<div class="card"><h3>One risk engine for everything</h3><p>Channel signals, the agents' own ideas and news trades all go through the same sizing and hard limits, so nothing slips past your rules.</p></div>
+<div class="card"><h3>See every decision</h3><p>No black box. Each idea, review, block and order is on screen with its reason, and logged.</p></div>
+<div class="card"><h3>Yours, on your computer</h3><p>Pay once, keep it. Readable source, your keys stay with you, and you choose when to update.</p></div>
+<div class="card"><h3>Honest by default</h3><p>Demo first, simulated screens labelled as simulated, and no profit promises. Trading involves risk.</p></div>
+</div>
+</section>
+
+<section id="packages">
+<h2>Pick what you need. Pay once.</h2>
+<p class="sub">Three one-time packages, paid by crypto. No subscription. Each comes with its own setup manual and 12 months of updates.</p>
+<div class="grid">
+<div class="card"><h3>Signal Copier · £79</h3><p>Copy the Telegram channels you choose into MetaTrader 5, with your own risk limits. Its own short manual.</p><a class="btn ghost" href="/checkout.html?product=copier" style="margin-top:12px">Get the copier</a></div>
+<div class="card"><h3>AI Agents · £199</h3><p>The agents, the Command Centre and Classic dashboards, and the Market Intelligence news desk.</p><a class="btn ghost" href="/checkout.html?product=agents" style="margin-top:12px">Get the agents</a></div>
+<div class="card" style="border-color:var(--g,#00dca9)"><h3>All-in-One · £249 <span class="pill">Best value</span></h3><p>Everything, plus the Trading switch to run the copier, the agents or both. £29 less than buying both.</p><a class="btn" href="/checkout.html?product=bundle" style="margin-top:12px">Get All-in-One</a></div>
+</div>
+<p class="note" style="text-align:center"><a href="/pricing.html">Compare the packages in full</a></p>
+</section>
+
+<section>
+<h2>What you need</h2>
+<p class="sub">A broker with MetaTrader 5 (demo first, live when you choose), a Mac or Windows PC that stays on (or an always-on cloud computer), an Anthropic API key, and optionally a Telegram account. A step-by-step manual covers Mac and Windows from scratch.</p>
+</section>
+
+<section id="results">
+<h2>Results</h2>
+<p class="sub">Our results are a public, dated record from our own accounts, every trade labelled demo or live, with MT5 screenshots and video updates. One good day proves nothing, so the record keeps growing week by week. Live trading results and videos are coming soon. Nothing here is a promise of profit.</p>
+<a class="btn ghost" href="/results.html">Open the trading results</a>
+</section>
+
+<section id="yours">
+<h2>Make the floor yours <span class="pill" style="vertical-align:middle">Coming in an early update</span></h2>
+<p class="sub">Trading software doesn't have to feel like a spreadsheet. We're building an editor so the Agent Floor is yours: change how your agents look and how the floor feels while they work.</p>
+<div class="grid">
+<div class="card"><h3>Your own agents</h3><p>Rename the agents and give them their own look, colours and little icons on the dashboard.</p></div>
+<div class="card"><h3>Outfits and pets</h3><p>Dress them up, add hats and gear, and give the floor a pet or two wandering around.</p></div>
+<div class="card"><h3>Chatter and animation</h3><p>Characters that walk around, talk to each other and react when trades open and close. All animation is cosmetic and never touches the trading logic.</p></div>
+</div>
+<p class="note">This is in development, not in the first release. Early-access members get it first and can help shape it.</p>
+</section>
+
+<section id="faq">
+<h2>Questions</h2>
+<details><summary>Will it make me money?</summary><p>No tool can promise that, and you can lose money. What it does is trade for you in two ways: it follows the Telegram channels you choose, and the agents also look for and place their own trades, working through analysis, review and risk checks the way a disciplined trader would. Every trade, from either source, is sized and capped by the risk rules you set. Results depend on the markets and the signals, and past or demo results do not predict live results.</p></details>
+<details><summary>Is it safe for my account?</summary><p>It starts on demo, and every trade is capped and protected. Trading leveraged products can still lose more than you expect. Use money you can afford to lose.</p></details>
+<details><summary>Do I need to code?</summary><p>No. The manual walks through each step, including how to use the Terminal, on Mac and Windows.</p></details>
+<details><summary>What's the difference between the packages?</summary><p>The Signal Copier (£79) copies Telegram signals into MT5. AI Agents (£199) is the agent team, both dashboards and the news desk. All-in-One (£249) is both, plus the Trading switch. Each is a one-time payment with its own manual. You can upgrade later and pay only the difference.</p></details>
+<details><summary>Can I run the copier and the agents on the same account?</summary><p>Yes, with All-in-One. They tag their trades separately and never touch each other's. Use the Trading switch to choose copier only, agents only or both. If both are on, keep each one's risk small, because two trades on the same market double the risk.</p></details>
+<details><summary>Which brokers work?</summary><p>Any broker that offers MetaTrader 5. It has been tested on Vantage.</p></details>
+<details><summary>Can the agents trade my live account?</summary><p>Yes, once you open two safety locks yourself: the Agents account button on the dashboard (you type LIVE) and the AllowLive setting inside MetaTrader. Both are closed by default, and we recommend weeks on a demo account first. The manual covers the steps. Live trading puts real money at risk and no profit is promised.</p></details>
+<details><summary>Can I change how the agents work, or add markets?</summary><p>Yes, or leave them as they are. The rules, the AI reviewer's instructions and the risk limits are in readable files you can edit, and you can add markets such as crypto in the MetaTrader settings. They don't learn on their own, so any change is yours to test on demo first.</p></details>
+<details><summary>Do I have to install updates?</summary><p>No. We email you when a new version is released. Update when you want to, or stay on the version you have. Have an idea for a feature? Email us and we will take it on board.</p></details>
+<details><summary>Can I follow any Telegram channel?</summary><p>Only channels you are allowed to read. Check each channel's terms.</p></details>
+</section>
+
+
+<section id="waitlist" style="text-align:center">
+<h2>Questions before you buy?</h2>
+<p class="sub" style="margin:0 auto">Tell us a little about yourself and what you want to know, and we'll reply by email. No spam, and no financial advice. Ready now? <a href="/pricing.html">See the packages</a>.</p>
+<form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" class="wl-form">
+<input type="hidden" name="form-name" value="waitlist">
+<p hidden><label>Leave empty <input name="bot-field"></label></p>
+<div class="wl-row">
+<input type="text" name="name" placeholder="Your name (optional)" aria-label="Name">
+<input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+</div>
+<div class="wl-row">
+<select name="interest" aria-label="What are you interested in?" required>
+<option value="" disabled selected>What are you interested in?</option>
+<option value="buy">Buying the software</option>
+<option value="questions">General questions</option>
+<option value="partner">Partnering to sell it on commission</option>
+</select>
+<select name="account" aria-label="Demo or live">
+<option value="" disabled selected>Start on demo or live?</option>
+<option value="demo">Demo account</option>
+<option value="live">I want live</option>
+</select>
+</div>
+<div class="wl-row">
+<input type="text" name="broker" placeholder="Your broker (optional, e.g. Vantage)" aria-label="Broker">
+<select name="experience" aria-label="Trading experience">
+<option value="" disabled selected>Your trading experience</option>
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="experienced">Experienced</option>
+</select>
+</div>
+<textarea name="message" placeholder="Anything else you'd like to tell us? (optional)" aria-label="Message"></textarea>
+<label class="wl-consent"><input type="checkbox" name="contact_consent" value="yes"> I'm happy for AI Trading Agents to contact me about this</label>
+<button class="btn" type="submit">Send</button>
+</form>
+</section>
+
+<section id="partner-cta" style="text-align:center">
+<h2>Create content or run a trading community?</h2>
+<p class="sub" style="margin:0 auto 20px">Join the partner programme: your own link, a live panel showing clicks, sales and commission, and a Learning Centre so you can explain it accurately. Commission is tiered and paid on confirmed sales.</p>
+<div class="cta"><a class="btn" href="/partners.html">Become a partner</a><a class="btn ghost" href="/partner/">Partner login</a></div>
+</section>
+
+<section>
+<div class="risk"><strong>Risk warning.</strong> Trading leveraged products such as forex, CFDs and gold carries a high risk of losing money rapidly. Demo and past performance are not a reliable guide to future results. This software is a tool, not financial advice or a recommendation to trade. Only trade money you can afford to lose.</div>
+</section>
+
+<footer>© <span id="y"></span> AI Trading Agents · <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a><br><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refunds.html">Refunds</a> · <a href="/risk.html">Risk warning</a> · <a href="/licence.html">Licence</a><br><a href="/pricing.html">Pricing</a> · <a href="#how">How it works</a> · <a href="#faq">FAQ</a> · <a href="/results.html">Trading results</a> · <a href="/partners.html">Partner programme</a> · <a href="/partner/">Partner login</a></footer>
+</div>
+<script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+<script src="/polish.js" defer></script><script src="/fx.js" defer></script><script src="/partner-ref.js" defer></script><script src="/track.js" defer></script><script src="/forms.js" defer></script></body>
+</html>

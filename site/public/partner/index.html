@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Partner panel | AI Trading Agents</title><meta name="theme-color" content="#07100d">
+<style>
+:root{--bg:#07100d;--panel:#0d1a15;--line:#1d3329;--ink:#e6f4ee;--mut:#93ada2;--g:#46d39a;--a:#f2b84b;--r:#ff6b6b;--b:#58b6ff}
+@media(prefers-color-scheme:light){:root:not([data-force]){}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#0f2a20 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--g),var(--b),var(--a),var(--g));display:inline-block}
+nav a.btn{font-size:14px}
+.btn{display:inline-block;background:var(--g);color:#04110b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:56px 0 40px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--g);border-radius:99px;padding:4px 14px;font-size:13px;margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--g)}
+.lead{color:var(--mut);font-size:clamp(17px,2.4vw,20px);max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:680px;margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{width:30px;height:30px;border-radius:50%;background:#12291f;color:var(--g);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #12241c}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.flow svg{min-width:720px;width:100%;height:auto;display:block}
+.two{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.risk{background:#1a1410;border:1px solid #4a3a1c;border-radius:14px;padding:18px;color:#e9d9b5;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+input[type=email]{flex:1 1 260px;max-width:360px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:#12291f;color:var(--g);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+.legal h2{font-size:22px;margin:30px 0 8px}.legal p,.legal li{color:#c5d8cf}.legal ul{padding-left:20px}.upd{color:var(--mut);font-size:13px}.fl a{margin-right:14px}</style>
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{color:var(--mut);font-weight:600;font-size:12px}
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0}.kp .card{padding:14px}.kp b{display:block;font-size:26px;color:var(--g)}.kp small{color:var(--mut)}
+.in{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font:inherit;margin-bottom:10px}
+.err{color:#ff8a8a;font-size:14px;min-height:20px}.bar{height:10px;border-radius:99px;background:#12291f;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#27e6ff,#8b5cff)}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap}.linkbox input{flex:1 1 260px}
+.warn{background:#1f1411;border:1px solid #6b3b2b;border-radius:14px;padding:16px;color:#f1d3c4;font-size:14px}
+.st{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}.st.payable{color:#46d39a;border-color:#1f6f4d}.st.pending{color:#f2b84b;border-color:#6b5320}.st.bad{color:#ff8a8a;border-color:#6b3b2b}
+.tw{overflow-x:auto}
+</style>
+<link rel="stylesheet" href="/theme.css"></head><body><div class="wrap">
+<nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#27e6ff"/><stop offset=".55" stop-color="#6a8bff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" stroke="url(#lg)" stroke-width="2.4" fill="rgba(39,230,255,.06)"/><path d="M14 33 24 13l10 20M18 27h12" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="13" r="3.2" fill="#f5c26b"/><circle cx="14" cy="33" r="2" fill="#27e6ff"/><circle cx="34" cy="33" r="2" fill="#8b5cff"/></svg><span><b>AI</b> Trading Agents</span></a><span style="display:flex;align-items:center"><a class="navlink" href="/results.html"><span class="dsk">Trading </span>Results</a><a class="navlink" href="/partners.html">Creators<span class="dsk"> &amp; Partnerships</span></a><a class="btn ghost" href="/pricing.html">Pricing</a></span></nav>
+<div id="login" style="max-width:420px;margin:30px auto">
+<h1 style="font-size:32px">Partner login</h1><p class="note" style="margin-top:0">Not a partner yet? <a href="/partners.html">Apply here</a>.</p>
+<form id="lf" onsubmit="return false" style="display:block"><input class="in" name="email" type="email" placeholder="Email" autocomplete="username" required><input class="in" name="password" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn" id="lb" type="submit" style="width:100%">Sign in</button><div class="err" id="le" role="alert"></div></form>
+</div>
+<div id="app" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h1 style="font-size:30px;margin:0">Hi <span id="nm"></span></h1><button class="btn ghost" id="lo">Sign out</button></div>
+<div class="card" style="margin-top:16px"><h3>Your partner link</h3><p style="margin-bottom:10px">Anyone who buys within 30 days of clicking this link counts as your sale.</p><div class="linkbox"><input class="in" id="lk" readonly style="margin:0"><button class="btn" id="cp">Copy link</button></div></div>
+<div class="kp" id="kp"></div>
+<div class="card"><h3>Your rate: <span id="rate"></span></h3><div class="bar" style="margin:10px 0"><i id="tb" style="width:0"></i></div><p id="tp"></p>
+<div class="tw"><table class="tbl" style="margin-top:10px"><thead><tr><th>Your sales</th><th>Commission</th></tr></thead><tbody id="tiers"></tbody></table></div></div>
+<div class="card" style="margin-top:16px"><h3>Partner Learning Centre</h3><p style="margin-bottom:10px">Watch this before you promote. It explains the software accurately, including what it does not do.</p><a class="btn" href="/partner/learn.html">Open the Learning Centre</a></div>
+<div class="card" style="margin-top:16px"><h3>Your sales</h3><p class="note" id="hold" style="margin:0 0 8px"></p><div class="tw"><table class="tbl"><thead><tr><th>Date</th><th>Sale no.</th><th>Rate</th><th>Commission</th><th>Status</th></tr></thead><tbody id="sl"></tbody></table></div></div>
+<div class="card" style="margin-top:16px"><h3>Payouts</h3><div class="tw"><table class="tbl"><thead><tr><th>Date</th><th>Amount</th><th>Transaction</th></tr></thead><tbody id="po"></tbody></table></div></div>
+<div class="warn" style="margin-top:16px"><strong>Remember:</strong> never buy the software to sell it on, because it may be flagged and the buyer gets no updates, bug fixes or help from us. Your own purchases earn no commission. Say you earn commission when you promote, and never promise profit. See the <a href="/partner-terms.html">partner terms</a>.</div>
+<div class="card" style="margin-top:16px;max-width:460px"><h3>Change password</h3><input class="in" id="p1" type="password" placeholder="Current password" autocomplete="current-password"><input class="in" id="p2" type="password" placeholder="New password (10+ characters)" autocomplete="new-password"><button class="btn ghost" id="pb">Change password</button><div class="err" id="pe" role="alert"></div></div>
+<p class="note">Questions or ideas? <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a></p>
+</div>
+<footer class="fl">© <span id="y2"></span> AI Trading Agents · <a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Refunds</a><a href="/risk.html">Risk warning</a><a href="/licence.html">Licence</a> · <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a></footer>
+</div><script>
+(function(){"use strict";var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var gbp=function(n){return "£"+Number(n||0).toFixed(2)};var dt=function(v){return v?new Date(v).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"-"};
+function post(u,b){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,s:r.status,j:j}})})}
+function show(d){$("login").hidden=true;$("app").hidden=false;$("nm").textContent=d.name;$("lk").value=d.link;
+ $("kp").innerHTML=[["Clicks",d.clicks.total],["Confirmed sales",d.counted],["Current rate",d.currentPct+"%"],["Earned",gbp(d.earned)],["Paid to you",gbp(d.paid)],["Due now",gbp(d.due)]].map(function(k){return'<div class="card"><small>'+k[0]+'</small><b>'+esc(k[1])+"</b></div>"}).join("");
+ $("rate").textContent=d.currentPct+"% on your next sale";
+ var nt=d.nextTier;if(nt){var lo=d.tiers.filter(function(t){return t.upTo&&t.upTo<nt.atSale}).pop();var from=lo?lo.upTo:0,span=nt.atSale-1-from;$("tb").style.width=Math.min(100,Math.max(4,(d.counted-from)/span*100))+"%";$("tp").textContent=nt.salesToGo+" more confirmed sale"+(nt.salesToGo===1?"":"s")+" to reach "+nt.pct+"% from sale "+nt.atSale+"."}else{$("tb").style.width="100%";$("tp").textContent=d.customPct?("Your agreed rate: "+d.customPct+"% on every confirmed sale."):"You are on the top rate."}
+ var prev=0;$("tiers").innerHTML=d.tiers.map(function(t){var l=t.upTo?"Sales "+(prev+1)+" to "+t.upTo:"Sales "+(prev+1)+" and above";prev=t.upTo||prev;return"<tr><td>"+l+"</td><td>"+t.pct+"%</td></tr>"}).join("");
+ $("hold").textContent=d.trusted?"Your account is on fast pay: confirmed sales become payable within 1 to 2 days.":"Commission becomes payable "+d.holdDays+" days after a confirmed sale. Once we have built a working relationship with you directly, we pay within 1 to 2 days.";
+ $("sl").innerHTML=d.sales.length?d.sales.slice().reverse().map(function(s){var c=s.state==="payable"?"payable":s.state==="pending"?"pending":/rejected|not counted/.test(s.state)?"bad":"";return"<tr><td>"+dt(s.at)+"</td><td>"+(s.saleNo||"-")+"</td><td>"+(s.pct?s.pct+"%":"-")+"</td><td>"+(s.saleNo?gbp(s.commission):"-")+"</td><td><span class='st "+c+"'>"+esc(s.state)+(s.state==="pending"&&s.payableAt?" until "+dt(s.payableAt):"")+"</span></td></tr>"}).join(""):'<tr><td colspan="5" class="note">No sales yet. Share your link to get started.</td></tr>';
+ $("po").innerHTML=d.payouts.length?d.payouts.map(function(p){return"<tr><td>"+dt(p.at)+"</td><td>"+gbp(p.amountGbp)+"</td><td>"+esc(p.txid||"-")+"</td></tr>"}).join(""):'<tr><td colspan="3" class="note">No payouts yet.</td></tr>'}
+function load(){return fetch("/api/partner-me").then(function(r){if(r.status===401)throw 0;return r.json()}).then(show).catch(function(){})}
+$("lf").addEventListener("submit",function(){$("le").textContent="";$("lb").disabled=true;var f=$("lf");post("/api/partner-auth",{email:f.email.value,password:f.password.value}).then(function(x){$("lb").disabled=false;if(x.ok)load();else $("le").textContent=x.j.error||"Sign in failed."}).catch(function(){$("lb").disabled=false;$("le").textContent="Network error."})});
+$("lo").addEventListener("click",function(){post("/api/partner-auth?a=logout").then(function(){location.reload()})});
+$("cp").addEventListener("click",function(){var i=$("lk");i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand("copy")}$("cp").textContent="Copied";setTimeout(function(){$("cp").textContent="Copy link"},2000)});
+$("pb").addEventListener("click",function(){$("pe").style.color="#ff8a8a";post("/api/partner-auth?a=password",{current:$("p1").value,next:$("p2").value}).then(function(x){if(x.ok){$("pe").style.color="#46d39a";$("pe").textContent="Password changed.";$("p1").value=$("p2").value=""}else $("pe").textContent=x.j.error||"Failed."})});
+load();})();
+document.getElementById('y2').textContent=new Date().getFullYear();</script><script src="/fx.js" defer></script></body></html>

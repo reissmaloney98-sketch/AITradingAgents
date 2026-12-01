@@ -1,0 +1,10 @@
+[project]
+name = "tsys"
+version = "0.1.0"
+description = "Multi-agent AI trading system (paper mode by default)"
+requires-python = ">=3.13"
+dependencies = ["anthropic", "redis>=5", "pydantic>=2", "pydantic-settings", "sqlalchemy>=2", "pandas", "numpy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

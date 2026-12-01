@@ -1,0 +1,13 @@
+# Consistent line endings between Mac and Windows
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.mq5 binary
+*.zip binary
+*.mp4 binary
+*.mp3 binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.db binary

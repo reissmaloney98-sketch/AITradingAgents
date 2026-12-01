@@ -1,0 +1,42 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/
+logs/
+.pytest_cache/
+*.bak*
+
+# ---- Added 2026-12-01 for GitHub migration (Mac <-> Windows). Original rules above kept. ----
+# Secrets: never commit
+.env.*
+!.env.example
+*.session
+*.session-journal
+*.pem
+*.key
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
+
+# Rebuildable / local-only
+site/node_modules/
+node_modules/
+site/.netlify/
+.netlify/
+*.log
+*.out
+*.trigger
+
+# Large media: keep in cloud drive, not Git (see PROJECT_STATUS.md)
+videos/
+
+# Old backups and archived snapshots (current release zips ARE kept)
+*.tgz
+backups/
+dashboard/characters_backup/

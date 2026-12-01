@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Partner Learning Centre | AI Trading Agents</title><meta name="theme-color" content="#07100d">
+<style>
+:root{--bg:#07100d;--panel:#0d1a15;--line:#1d3329;--ink:#e6f4ee;--mut:#93ada2;--g:#46d39a;--a:#f2b84b;--r:#ff6b6b;--b:#58b6ff}
+@media(prefers-color-scheme:light){:root:not([data-force]){}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#0f2a20 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--g),var(--b),var(--a),var(--g));display:inline-block}
+nav a.btn{font-size:14px}
+.btn{display:inline-block;background:var(--g);color:#04110b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:56px 0 40px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--g);border-radius:99px;padding:4px 14px;font-size:13px;margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--g)}
+.lead{color:var(--mut);font-size:clamp(17px,2.4vw,20px);max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:680px;margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{width:30px;height:30px;border-radius:50%;background:#12291f;color:var(--g);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #12241c}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.flow svg{min-width:720px;width:100%;height:auto;display:block}
+.two{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.risk{background:#1a1410;border:1px solid #4a3a1c;border-radius:14px;padding:18px;color:#e9d9b5;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+input[type=email]{flex:1 1 260px;max-width:360px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:#12291f;color:var(--g);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+.legal h2{font-size:22px;margin:30px 0 8px}.legal p,.legal li{color:#c5d8cf}.legal ul{padding-left:20px}.upd{color:var(--mut);font-size:13px}.fl a{margin-right:14px}</style>
+<style>
+.stage{position:relative;min-height:340px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 120% at 50% 0,#0d1f19,#07100d);padding:22px;overflow:hidden}
+.stage h2{margin:0 0 14px;font-size:22px}
+.cap{margin:14px 0;padding:14px 16px;border-radius:12px;background:#0a1511;border:1px solid var(--line);font-size:17px;line-height:1.55;min-height:96px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prog{flex:1 1 200px;height:8px;border-radius:99px;background:#12291f;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#27e6ff,#8b5cff)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.dots button{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:#0a1511;color:var(--mut);font:inherit;font-size:13px;cursor:pointer}.dots button.on{color:var(--ink);border-color:#27e6ff}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:.25;text-decoration:line-through}}
+@keyframes run{0%{left:0;opacity:1}100%{left:calc(100% - 14px);opacity:1}}
+@keyframes grow{from{width:0}}
+@keyframes unlock{to{background:#0f3d2b;border-color:#46d39a;color:#46d39a}}
+.pop{opacity:0;animation:up .6s var(--d,0s) both}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.chip{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#0e1d17;font-size:14px}.chip b{color:var(--g)}.chip small{display:block;color:var(--mut);font-size:12px}
+.grp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}
+.chain{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chain .chip{text-align:center}.arr{color:var(--mut)}
+.track{position:relative;height:14px;margin:26px 0 6px;border-radius:99px;background:#12291f}.track i{position:absolute;top:0;width:14px;height:14px;border-radius:50%;background:#27e6ff;box-shadow:0 0 14px #27e6ff;animation:run 5s linear var(--d,1s) both}
+.bub{max-width:420px;padding:10px 13px;border-radius:14px;background:#13322a;margin:8px 0;font-size:14px}.bub.no{background:#241a1a;animation:fade 1s var(--d,2s) forwards}.bub.ok{border:1px solid #46d39a}
+.lock{padding:14px 18px;border-radius:14px;border:1px solid #6b3b2b;background:#241a1a;color:#ff8a8a;animation:unlock .8s var(--d,1s) forwards}
+.bar2{height:26px;border-radius:8px;background:linear-gradient(90deg,#27e6ff,#8b5cff);color:#04120d;font-weight:700;display:flex;align-items:center;padding-left:10px;font-size:13px;animation:grow 1.2s var(--d,0s) both;margin:8px 0}
+.bad{border-color:#6b3b2b;background:#241a1a;color:#ffb4a8}
+.good{border-color:#1f6f4d}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{color:var(--mut);font-size:13px}
+.mod{padding:18px 0}.mod h2{font-size:26px;margin:0 0 12px}.mod .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.mod .card p,.mod .card li{font-size:15px}.mod .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ck{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0a1511;cursor:pointer}.ck input{margin-right:10px}
+details{background:#0a1511;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:8px 0 0}
+#mnav button.on{color:var(--ink);border-color:#27e6ff}
+</style><link rel="stylesheet" href="/theme.css"></head><body><div class="wrap">
+<nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#27e6ff"/><stop offset=".55" stop-color="#6a8bff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" stroke="url(#lg)" stroke-width="2.4" fill="rgba(39,230,255,.06)"/><path d="M14 33 24 13l10 20M18 27h12" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="13" r="3.2" fill="#f5c26b"/><circle cx="14" cy="33" r="2" fill="#27e6ff"/><circle cx="34" cy="33" r="2" fill="#8b5cff"/></svg><span><b>AI</b> Trading Agents</span></a><span style="display:flex;align-items:center"><a class="navlink" href="/partners.html">Creators<span class="dsk"> &amp; Partnerships</span></a><a class="btn ghost" href="/pricing.html">Pricing</a></span></nav>
+<div id="gate" style="margin:40px 0"><h1 style="font-size:30px">Partner learning pack</h1><p class="note">This pack is for approved partners. <a href="/partner/">Sign in to your panel</a> to watch it.</p></div>
+<div id="main" hidden>
+<h1 style="font-size:30px;margin:6px 0">Partner Learning Centre</h1>
+<p class="note" style="margin-top:0">Everything you need to explain AI Trading Agents accurately. Work through the modules in order, or jump to what you need.</p>
+<div class="card" style="margin:12px 0;border-color:#f5c26b"><b>Latest updates (read first).</b> There are now <b>17 agents</b>: the 12-agent trading team covered here plus a 5-agent <b>Market Intelligence news desk</b>. The software is sold in <b>three one-time packages</b>: Signal Copier £79, AI Agents £199 and All-in-One £249, so commission is on the package price. The dashboard now has the <b>AI Trading Command Centre</b> layout, the <b>Trading switch</b> (All-in-One) and the <b>Agents account</b> button to move between demo and live.</div>
+<div class="dots" id="mnav"><button data-m="video">Start here</button><button data-m="platform">The platform</button><button data-m="agents">The agents</button><button data-m="telegram">Telegram copying</button><button data-m="live">Going live and training</button><button data-m="explain">Explaining it</button><button data-m="demo">Demonstrating it</button><button data-m="content">Content ideas</button><button data-m="messaging">Messaging rules</button><button data-m="link">Your link</button><button data-m="brand">Brand guidelines</button><button data-m="faq">FAQ</button><button data-m="checklist">Checklist</button></div>
+<section class="mod" id="m-video" hidden>
+<h2>Start here: the video walkthrough</h2>
+<p class="note" style="margin-top:0">An animated walk through the agents, the Telegram copier and your partner panel. About <span id="mins"></span> minutes. Narration is shown under each scene. <a href="/partner/learn-script.html">Read the full script</a>.</p>
+<div class="dots" id="dots"></div>
+<div class="stage" id="stage"></div>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button class="btn" id="pp">Play</button><button class="btn ghost" id="pv">Back</button><button class="btn ghost" id="nx">Next</button><div class="prog"><i id="pg"></i></div><span class="note" id="tm"></span></div>
+<p class="note" style="margin-top:14px">Scenes 1, 2 and 6 were updated for the latest version and show their narration as text; the other scenes are voiced.</p>
+<div class="card" style="margin-top:18px"><h3>Introduction to AITradingAgents.dev</h3><p>AI Trading Agents is trading software that a buyer installs on their own computer. Seventeen specialised AI agents (a 12-agent trading team and a 5-agent news desk) work together with MetaTrader 5 to scan markets, review trade ideas and apply hard risk limits. It starts on a demo account. It is sold in three one-time packages (£79, £199 and £249), with no subscription. It is not a signal service, it does not manage anyone's money and it cannot guarantee profit.</p></div>
+</section><section class="mod" id="m-platform" hidden>
+<h2>Understanding the platform</h2>
+<div class="two">
+<div class="card"><h3>What it is</h3><ul class="tick"><li>Software that runs on the buyer's own Mac or Windows computer</li><li>12 AI agents, each with one job, working as a team</li><li>A browser dashboard (the Agent Floor) that shows the agents handing ideas to each other</li><li>Works with MetaTrader 5 through any MT5 broker</li><li>Optional: follow Telegram channels you choose</li><li>A full manual with step by step setup</li></ul></div>
+<div class="card"><h3>What it is not</h3><ul class="tick" style="--x:1"><li>Not a signal service or a managed account</li><li>Not a guarantee of profit, and not financial advice</li><li>Not a hosted service: it runs on the buyer's computer, which has to stay on and online while it trades</li><li>Not self-learning: the agents do not teach themselves from trades or chats</li></ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>What a buyer needs</h3><ul class="tick"><li>A Mac or Windows 10/11 computer</li><li>A broker with MetaTrader 5 and a free demo account</li><li>An Anthropic API key for the AI reviewer. This is the buyer's own cost, typically a few pounds a month, and they set a cap</li><li>Optional: a Telegram account and API details, if they want to follow channels</li></ul></div>
+<p class="note">Always tell your audience about the API cost and the need for the computer to stay on. Leaving it out is the quickest way to lose their trust.</p>
+</section><section class="mod" id="m-agents" hidden>
+<h2>How the AI trading agents work</h2>
+<p>Each agent does one job and hands the idea on. Every idea, whether the agents found it or it came from a Telegram channel, goes through the same chain of checks.</p>
+<table class="tbl"><thead><tr><th>Group</th><th>Agent</th><th>Job</th></tr></thead><tbody>
+<tr><td>Research</td><td>Tick</td><td>Keeps every agent on the same live prices and spreads from MT5</td></tr>
+<tr><td></td><td>Scout</td><td>Scans the markets the buyer chooses for setups worth a closer look</td></tr>
+<tr><td></td><td>Chip</td><td>Technical analyst: trend, levels, momentum, structure</td></tr>
+<tr><td></td><td>Boom</td><td>Volume analyst: is the move backed by real activity?</td></tr>
+<tr><td></td><td>Maverick</td><td>Turns findings into a plan with entry, stop loss and take profit</td></tr>
+<tr><td>Channel</td><td>Chatty</td><td>Listens to the Telegram channels the buyer picks</td></tr>
+<tr><td></td><td>Parsley</td><td>Reads each post and extracts a clear trade, or ignores it</td></tr>
+<tr><td></td><td>Sage</td><td>AI reviewer. Must give reasons or the trade is rejected</td></tr>
+<tr><td>Protection</td><td>Pip</td><td>Sizes the position so the loss at the stop matches the chosen risk</td></tr>
+<tr><td></td><td>Sarge</td><td>Risk engine with hard limits. The AI cannot overrule it</td></tr>
+<tr><td></td><td>Gate</td><td>Final sign-off</td></tr>
+<tr><td></td><td>Bolt</td><td>Places the order with stop loss and take profit</td></tr></tbody></table>
+<div class="card" style="margin-top:16px"><h3>The safety chain in one sentence</h3><p>Analysts, then the AI reviewer, then position sizing, then the risk engine, then sign-off, then execution. Any step can say no, and the reason is logged. Default limits include a 3% daily loss limit, a 10% drawdown limit, mandatory stop loss and take profit on every order, and a kill switch that stops all new orders.</p></div>
+</section><section class="mod" id="m-telegram" hidden>
+<h2>How the Telegram channel copying works</h2>
+<ol class="tick" style="counter-reset:n"><li><b>Chatty</b> listens to the channels the buyer chooses.</li><li><b>Parsley</b> asks Claude whether each new post is a clear trade. A trade needs a direction, a stop loss and at least one take profit, and every price must literally appear in the post. Chat, results, brags, promotions, replies and old posts are ignored.</li><li>The idea goes through the same chain: review, sizing, risk engine, sign-off.</li><li><b>Bolt</b> places it on the demo account within seconds. An entry that has drifted more than 0.5% from the post is skipped, not chased.</li></ol>
+<div class="card" style="margin-top:16px"><h3>The optional live copier add-on</h3><p>A separate add-on that also follows what a channel does next: moving the stop loss, moving take profits, moving to breakeven, and closing when the channel clearly says close. It has its own guards and does not pass through the 12-agent chain, so buyers are told to run it on demo for at least 4 to 8 weeks first.</p></div>
+<div class="warn" style="margin-top:16px"><strong>Be precise here.</strong> The agents do not learn from traders and do not vouch for any channel. They read and copy what a channel posts, within the buyer's risk limits. Using channel commentary as extra market context is planned for a later update and is not included yet. Never say it is.</div>
+</section><section class="mod" id="m-live" hidden>
+<h2>Going live, training and updates</h2>
+<ul class="tick"><li>Everything starts on a <b>demo account</b> with no real money.</li><li>Live trading needs <b>two locks</b> open: the Agents account button (type LIVE) or the settings file, and "AllowLive" switched on inside MetaTrader. Either one closed keeps the agents on demo.</li><li>On live, every trade still goes through the same checks. Nothing is relaxed because it is real money.</li><li><b>Training</b> means the buyer tunes the agents' rules, instructions and limits themselves, on demo first. Or they keep the agents exactly as shipped.</li><li>The owner keeps testing the software. Buyers are told about new versions by email and choose whether to update.</li><li>Buyers can email ideas, and we take them on board.</li></ul>
+<p class="note">Do not say the agents "learn". Say the buyer can "train them their way by changing the rules".</p>
+</section><section class="mod" id="m-explain" hidden>
+<h2>How to explain the platform to an audience</h2>
+<div class="card"><h3>10 seconds</h3><p>"It's software that runs 12 AI agents on your own computer. They look for trades, challenge them, and a risk engine can say no. You start on a demo account."</p></div>
+<div class="card" style="margin-top:12px"><h3>30 seconds</h3><p>"AI Trading Agents is one-off software from £79. Seventeen AI agents each do one job: reading prices, analysing charts, reviewing ideas, sizing the trade and enforcing risk limits. Nothing trades without passing every check, and it all starts on a demo account. It's not a signal service and it can't promise profit, but you can watch how it makes decisions."</p></div>
+<div class="card" style="margin-top:12px"><h3>2 minutes</h3><p>Start with the problem (trading automation is often a black box). Show the team of agents and the chain. Show one rejected trade and its logged reason. Explain demo first, two locks for live. Finish with costs (one-off price, the buyer's own API cost), the risk warning and your disclosure.</p></div>
+<div class="card" style="margin-top:12px"><h3>Good analogies</h3><p>A trading desk where each person has one job and a risk manager has a veto. Or a flight checklist: nothing takes off until every item is ticked.</p></div>
+</section><section class="mod" id="m-demo" hidden>
+<h2>How to demonstrate it effectively</h2>
+<div class="two">
+<div class="card"><h3>Do show</h3><ul class="tick"><li>The Agent Floor dashboard, and its sample-run button, which needs no setup</li><li>Messages moving between agents</li><li>A trade being rejected and the reason in the log</li><li>The risk limits and the kill switch</li><li>The demo account, clearly labelled as demo</li></ul></div>
+<div class="card"><h3>Never show or imply</h3><ul class="tick"><li>Cherry-picked winning trades presented as typical</li><li>Demo results presented as live results</li><li>A balance, screenshot or P&amp;L as proof it makes money</li><li>Anyone's real-money account without their consent and a clear disclaimer</li><li>Setup shortcuts that skip the risk warnings</li></ul></div>
+</div>
+<p class="note">If you show a sample or demo run, say so on screen and out loud.</p>
+</section><section class="mod" id="m-content" hidden>
+<h2>Content creation guidance</h2>
+<div class="grid">
+<div class="card"><h3>Explainer</h3><p>"How 12 AI agents review a trade before it happens." Walk the chain.</p></div>
+<div class="card"><h3>Unboxing the dashboard</h3><p>Open the sample run and narrate what each agent is doing.</p></div>
+<div class="card"><h3>The honest review</h3><p>Setup, costs, what it does well and what it does not. Include the API cost and the demo-first approach.</p></div>
+<div class="card"><h3>Risk engine deep dive</h3><p>Daily loss limit, drawdown limit, kill switch. Why a veto matters.</p></div>
+<div class="card"><h3>Demo diary</h3><p>Run it on demo for weeks and report everything, including the losing days.</p></div>
+<div class="card"><h3>Telegram copier explained</h3><p>How a channel post becomes a checked, sized, risk-tested order, and why it still may not trade.</p></div>
+</div>
+</section><section class="mod" id="m-messaging" hidden>
+<h2>Promotional messaging guidelines</h2>
+<table class="tbl"><thead><tr><th>Say</th><th>Never say</th></tr></thead><tbody>
+<tr><td>"Software that runs 12 AI agents on your computer"</td><td>"Makes money for you" or "passive income"</td></tr>
+<tr><td>"Starts on a demo account"</td><td>"Risk free"</td></tr>
+<tr><td>"The risk engine can reject trades"</td><td>"Never loses" or "can't lose"</td></tr>
+<tr><td>"Costs £249 once, plus your own AI API usage"</td><td>"Free" or hide the API cost</td></tr>
+<tr><td>"It reads and copies the channels you choose"</td><td>"It learns from top traders"</td></tr>
+<tr><td>"Demo results don't predict live results"</td><td>Demo or backtest results as proof of profit</td></tr>
+<tr><td>"I earn commission if you buy through my link"</td><td>Hiding that you are paid</td></tr></tbody></table>
+<div class="card" style="margin-top:16px"><h3>Disclosure</h3><p>Put it clearly, early and in the same medium: "Ad. Affiliate link, I earn commission." Spoken on video and written in the caption. Rules differ by country and you are responsible for following them. Do not give personal investment advice.</p></div>
+</section><section class="mod" id="m-link" hidden>
+<h2>Your link and how tracking works</h2>
+<ul class="tick"><li>Your link looks like <code>aitradingagents.dev/?ref=yourcode</code>. Find it on your dashboard.</li><li>The visitor's browser remembers your code for 30 days. If they buy in that time, the sale is yours once we confirm the payment.</li><li>A different device or browser, or cleared browser data, loses the tag.</li><li>There are no discount codes at the moment. Partners use the tracked link.</li><li>Your dashboard shows clicks, confirmed sales, your rate, earned, due and paid.</li><li>Your own purchases earn nothing. Duplicate, rejected and refunded orders do not count.</li><li>Payable 14 days after a confirmed sale, or within 1 to 2 days once we have a direct working relationship.</li></ul>
+</section><section class="mod" id="m-brand" hidden>
+<h2>Brand guidelines</h2>
+<ul class="tick"><li>Name: <b>AI Trading Agents</b>, site <b>aitradingagents.dev</b>.</li><li>Tone: clear, honest, technical but friendly. No hype, no urgency tricks, no get-rich language.</li><li>Use the logo only as it appears on the site. Do not alter or recolour it.</li><li>Do not present yourself as an employee, owner or official representative. Say you are a partner.</li><li>Do not run paid ads on our brand name or impersonate our site, and do not use our name in a way that suggests you are us.</li><li>Do not make up testimonials, results or endorsements.</li><li>Need logo files or screenshots? Email <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a>.</li></ul>
+</section><section class="mod" id="m-faq" hidden>
+<h2>Frequently asked questions</h2>
+<details><summary>Does it guarantee profit?</summary><p>No. Nothing does. Trading involves risk and you can lose money.</p></details>
+<details><summary>Do the agents learn?</summary><p>No. They do not teach themselves. Buyers can tune the rules themselves and test on demo.</p></details>
+<details><summary>Can it trade a live account?</summary><p>Yes, but only when the buyer deliberately opens two separate locks. It starts on demo.</p></details>
+<details><summary>What does the buyer pay beyond £249?</summary><p>Their own Anthropic API usage (typically a few pounds a month), plus normal broker costs if they trade live.</p></details>
+<details><summary>Does it work on Mac?</summary><p>Yes, Mac and Windows 10/11. MT5 on Mac runs through Wine, which the official MT5 Mac app installs.</p></details>
+<details><summary>What if someone asks for a refund?</summary><p>Our public refund policy applies. Send them to <a href="/refunds.html">the refund page</a>.</p></details>
+<details><summary>What if I do not know the answer?</summary><p>Say you will check, then email us. Do not guess.</p></details>
+</section><section class="mod" id="m-checklist" hidden>
+<h2>Checklist before you publish</h2>
+<p class="note" style="margin-top:0">Your ticks are saved in this browser.</p>
+<div id="cl">
+<label class="ck"><input type="checkbox"> I disclosed that I earn commission, early and clearly</label>
+<label class="ck"><input type="checkbox"> I said trading involves risk and can lose money</label>
+<label class="ck"><input type="checkbox"> I did not promise or imply profit</label>
+<label class="ck"><input type="checkbox"> Any demo or sample footage is labelled as demo or sample</label>
+<label class="ck"><input type="checkbox"> I mentioned the £249 price and the buyer's own API cost</label>
+<label class="ck"><input type="checkbox"> I said the agents do not learn on their own</label>
+<label class="ck"><input type="checkbox"> I did not show unexplained results or fake testimonials</label>
+<label class="ck"><input type="checkbox"> I did not give personal investment advice</label>
+<label class="ck"><input type="checkbox"> My link is in the description or post</label>
+<label class="ck"><input type="checkbox"> I followed the advertising rules where I live</label>
+</div>
+<button class="btn ghost" id="clr" style="margin-top:12px">Reset checklist</button>
+</section>
+</div>
+<footer class="fl">© <span id="y"></span> AI Trading Agents · <a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Refunds</a><a href="/risk.html">Risk warning</a><a href="/licence.html">Licence</a> · <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a></footer>
+</div><script>
+(function(){"use strict";var S=[{"id": "welcome", "title": "Welcome, and what you are selling", "say": "Welcome to the AI Trading Agents partner programme. Before anything else, here is exactly what the product is. It is trading software that runs on the buyer's own computer. Seventeen AI agents, a twelve agent trading team plus a five agent news desk, work with MetaTrader 5 and, if the buyer wants, with Telegram channels. It comes in three one-time packages: the Signal Copier at seventy nine pounds, AI Agents at one hundred and ninety nine pounds, and the All-in-One at two hundred and forty nine pounds. There is no subscription. It is not a signal service, it does not manage anyone's money, and nobody can promise profit with it. Please never say otherwise. Honest promotion converts better and keeps you safe.", "words": 122, "novo": true}, {"id": "agents", "title": "The agents", "say": "The core trading team has twelve agents, and each has one job. The research group is Tick, Scout, Chip, Boom and Maverick. They watch prices, scan markets, read the chart, check volume and build a plan with entry, stop loss and take profit. The channel group is Chatty, Parsley and Sage. Chatty listens to Telegram, Parsley reads the posts, and Sage is an AI reviewer that has to give reasons before anything passes. The protection group is Pip, Sarge, Gate and Bolt. Pip sizes the trade, Sarge enforces the risk limits, Gate signs off, and Bolt places the order. On top of that, a five agent news desk, Market Intelligence with the Forex, Crypto and Fundamental research desks and Chief Trading, reads market news and can trade it, through the same sizing and risk engine.", "words": 135, "novo": true}, {"id": "chain", "title": "Every idea goes through the same checks", "say": "Every trade idea, whether it comes from the agents' own scan or from a Telegram channel, travels down the same chain. Analysts first, then Sage the reviewer, then Pip for position size, then Sarge, the risk engine, then Gate, then Bolt. If any step says no, nothing is traded, and the reason is logged. The risk engine has the final word, and the AI cannot overrule it. That is the main thing to understand about the safety of this product.", "words": 80}, {"id": "telegram", "title": "How the Telegram channel copying works", "say": "Now the Telegram part, and I want to be precise. The buyer chooses which channels to follow. Chatty reads every new post. Parsley then asks Claude whether the post is a clear trade. A real trade needs a direction, a stop loss and at least one take profit, and every price must literally appear in the post. Chat, results, brags and promotions are ignored, and so are posts that are too old. If it passes, it goes through the same checks as any other idea. One correction to something you may hear elsewhere: the agents do not teach themselves from traders. The software reads and copies what a channel posts. It does not vouch for the channel.", "words": 117}, {"id": "copier", "title": "The optional live copier add-on", "say": "There is also an optional live copier add-on. It follows what a channel does after the first post: it moves the stop loss, moves take profits, moves to breakeven, and closes when the channel clearly says close. It has its own safety guards, including a stale message guard and a duplicate guard. It is a different route from the twelve agent chain, so the manual tells buyers to run it on a demo account for at least four to eight weeks first.", "words": 82}, {"id": "live", "title": "Demo first, then live with two locks", "say": "Everything starts on a demo account, with no real money. To trade a live account, the buyer has to open two separate locks: the Agents account button on the dashboard, where they type LIVE, or the live lines in their settings file, and an allow live switch inside MetaTrader. Both must be open, and either one closed keeps the agents on demo. Switching back to demo is one click. All-in-One buyers also get the Trading switch, to run the copier only, the agents only, or both. Buyers can train the agents their way, changing strategy, markets and limits, or keep them exactly as they are. The owner keeps testing the software and emails buyers about updates, and updating is always their choice.", "words": 122, "novo": true}, {"id": "panel", "title": "How your partner panel works", "say": "Now your side. You apply on the partner page. We review it, and if approved you receive a login by email. Inside the panel you get your personal link. Anyone who buys within thirty days of clicking it counts as your sale. You can see clicks, confirmed sales, your current rate, what you have earned, what is due, and what we have paid. Your rate is twenty percent on sales one to twenty, thirty five percent on sales twenty one to fifty, and fifty percent from sale fifty one. Commission becomes payable fourteen days after a confirmed sale, which covers refunds. Once we have built a relationship directly, we pay within one to two days. Payouts are made in USDT on Solana.", "words": 122}, {"id": "rules", "title": "The rules, and why they protect you", "say": "Four rules. One: do not buy the software yourself to resell it. Your own purchases earn no commission, and resale can be flagged on our system. Two: anyone who buys a resold copy gets no bug fixes, no newer versions and no direct help from us, so they have wasted their money, and that will land back on you. Three: always say you earn commission when you promote. Four: never promise profit, never show fake results, and never claim the agents guarantee anything. Breaking these rules can end your partnership and withhold unpaid commission.", "words": 94}, {"id": "next", "title": "Your next steps", "say": "That is everything. Sign in to your panel, copy your link, and watch this video once more before you post. Show the real product, be honest about the risk, and send people to the site. If you have an idea that would make the programme better, email us. We read every one. Thank you for partnering with us.", "words": 58}];
+var $=function(i){return document.getElementById(i)};var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var pop=function(h,d){return '<div class="pop" style="--d:'+d+'s">'+h+'</div>'};
+var chip=function(n,r,d){return '<span class="chip pop" style="--d:'+d+'s"><b>'+n+'</b><small>'+r+'</small></span>'};
+var V={
+welcome:function(){return '<div class="row">'+chip("Software","runs on the buyer's own computer",.2)+chip("17 AI agents","12-agent team + 5-agent news desk",.8)+chip("£79 · £199 · £249","three one-time packages",1.4)+chip("Telegram","optional channel following",2)+'</div><div class="row">'+chip("Not a signal service","",2.8).replace('chip','chip bad')+chip("No profit promises","",3.4).replace('chip','chip bad')+chip("Your money stays with the buyer's broker","",4).replace('chip','chip good')+'</div>'},
+agents:function(){var g=function(t,l,d){return '<div class="grp">'+t+'</div><div class="row">'+l.map(function(a,i){return chip(a[0],a[1],d+i*.35)}).join("")+'</div>'};
+ return g("Research",[["Tick","prices"],["Scout","scans"],["Chip","chart"],["Boom","volume"],["Maverick","plan"]],.2)+g("Channel",[["Chatty","listens"],["Parsley","reads posts"],["Sage","AI reviewer"]],2.2)+g("Protection and execution",[["Pip","sizing"],["Sarge","risk engine"],["Gate","sign-off"],["Bolt","executor"]],3.6)+g("News desk",[["Market Intelligence","reads news"],["Forex","research"],["Crypto","research"],["Fundamental","impact"],["Chief Trading","second opinion"]],5.2)},
+chain:function(){return '<div class="chain">'+[["Analysts",""],["Sage","reviewer"],["Pip","size"],["Sarge","risk"],["Gate","sign-off"],["Bolt","order"]].map(function(a,i){return (i?'<span class="arr pop" style="--d:'+(i*.5)+'s">→</span>':"")+chip(a[0],a[1],i*.5)}).join("")+'</div><div class="track"><i style="--d:3.4s"></i></div><div class="row">'+pop('<span class="chip bad">Any step says no: nothing is traded, reason is logged</span>',6)+pop('<span class="chip good">Risk engine has the final word. The AI cannot overrule it.</span>',7)+'</div>'},
+telegram:function(){return pop('<div class="bub ok">GOLD BUY 2650. SL 2640. TP 2670</div>',.3)+pop('<div class="bub no" style="--d:3s">Great week team, more to come!</div>',1)+pop('<div class="bub no" style="--d:3.4s">Yesterday +120 pips, join VIP</div>',1.6)+'<div class="row">'+chip("Chatty","reads every new post",2.4)+chip("Parsley","clear trade? direction + stop + target, prices must be in the post",3.4)+chip("Checks","drift, spread, size, risk, review",4.6)+chip("Bolt","places the order",5.6)+'</div>'+pop('<span class="chip bad">The agents do not teach themselves from traders. They read and copy what you choose to follow.</span>',7)},
+copier:function(){return pop('<div class="bub ok">Move SL to breakeven</div>',.3)+pop('<div class="bub ok">Close now</div>',1.2)+'<div class="row">'+chip("Moves stop loss","",2)+chip("Moves take profits","",2.5)+chip("Breakeven","",3)+chip("Closes on a clear close","",3.5)+'</div><div class="row">'+chip("Stale message guard","",4.4)+chip("Duplicate guard","",4.9)+chip("Demo for 4 to 8 weeks first","",5.4)+'</div>'},
+live:function(){return '<div class="row"><span class="lock pop" style="--d:.3s">Lock 1: type LIVE on the dashboard (or the settings file)</span><span class="lock pop" style="--d:.6s;animation-delay:2.6s">Lock 2: AllowLive in MetaTrader</span></div><p class="pop" style="--d:3.4s">Both open: live. Either closed: demo. Back to demo: one click.</p><div class="row">'+chip("Train","change strategy, markets, limits",4.4)+chip("Or keep","tested as shipped",5)+chip("Updates","by email, your choice",5.6)+'</div>'},
+panel:function(){return '<div class="chain">'+[["Apply",""],["Approved","login by email"],["Your link","30 day cookie"],["Sale","confirmed"],["Commission","payable after 14 days"]].map(function(a,i){return (i?'<span class="arr pop" style="--d:'+(i*.6)+'s">→</span>':"")+chip(a[0],a[1],i*.6)}).join("")+'</div><div class="bar2" style="width:34%;--d:3.2s">Sales 1 to 20: 20%</div><div class="bar2" style="width:60%;--d:4.2s">Sales 21 to 50: 35%</div><div class="bar2" style="width:100%;--d:5.2s">Sale 51 and above: 50%</div>'+pop('<span class="chip good">Direct relationship: paid within 1 to 2 days. USDT on Solana.</span>',6.4)},
+rules:function(){return pop('<span class="chip bad">1. Do not buy to resell. Own purchases earn nothing and can be flagged.</span>',.3)+pop('<span class="chip bad">2. Resold copies get no fixes, no new versions, no help from us.</span>',1.6)+pop('<span class="chip good">3. Say you earn commission.</span>',2.9)+pop('<span class="chip good">4. Never promise profit or show fake results.</span>',3.8)},
+next:function(){return '<div class="row">'+chip("1","Sign in to your panel",.3)+chip("2","Copy your link",1)+chip("3","Post honestly, show the real product",1.7)+chip("4","Email us your ideas",2.4)+'</div>'}
+};
+var idx=0,t0=0,playing=false,raf=0,dur=[],audio=null;
+S.forEach(function(s){dur.push(Math.max(8,s.words/2.4+2))});
+$("mins").textContent=Math.round(dur.reduce(function(a,b){return a+b},0)/60);
+$("dots").innerHTML=S.map(function(s,i){return '<button data-i="'+i+'">'+(i+1)+'. '+esc(s.title.split(",")[0])+'</button>'}).join("");
+function render(){var s=S[idx];$("stage").innerHTML='<h2>'+esc(s.title)+'</h2>'+V[s.id]();$("cap").textContent=s.say;
+ Array.prototype.forEach.call($("dots").children,function(b,i){b.classList.toggle("on",i===idx)});t0=performance.now();$("pg").style.width="0";$("tm").textContent="Scene "+(idx+1)+" of "+S.length;
+ if(audio){audio.pause();audio=null}
+ if(playing&&!s.novo){var a=new Audio("/partner/vo/"+s.id+".mp3");a.addEventListener("loadedmetadata",function(){if(isFinite(a.duration)){dur[idx]=a.duration+1;audio=a;a.play().catch(function(){})}});a.addEventListener("error",function(){})}}
+function go(i){idx=Math.max(0,Math.min(S.length-1,i));render()}
+function tick(now){if(!playing)return;var el=(now-t0)/1000,d=dur[idx];$("pg").style.width=Math.min(100,el/d*100)+"%";$("tm").textContent="Scene "+(idx+1)+" of "+S.length;if(el>=d){if(idx<S.length-1){go(idx+1)}else{playing=false;$("pp").textContent="Replay";return}}raf=requestAnimationFrame(tick)}
+$("pp").addEventListener("click",function(){if(playing){playing=false;$("pp").textContent="Play";if(audio)audio.pause();return}if($("pp").textContent==="Replay")idx=0;playing=true;$("pp").textContent="Pause";render();raf=requestAnimationFrame(tick)});
+$("pv").addEventListener("click",function(){go(idx-1)});$("nx").addEventListener("click",function(){go(idx+1)});
+$("dots").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(+b.dataset.i)});
+
+var mods=document.querySelectorAll(".mod");
+function showMod(id){var ok=false;Array.prototype.forEach.call(mods,function(m){var on=m.id==="m-"+id;m.hidden=!on;ok=ok||on});if(!ok)return showMod("video");Array.prototype.forEach.call($("mnav").children,function(b){b.classList.toggle("on",b.dataset.m===id)});try{history.replaceState(null,"","#"+id)}catch(e){}}
+$("mnav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)showMod(b.dataset.m)});
+var cb=document.querySelectorAll("#cl input"),KEY="aita_cl";var sv=[];try{sv=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+Array.prototype.forEach.call(cb,function(c,i){c.checked=!!sv[i];c.addEventListener("change",function(){var a=Array.prototype.map.call(cb,function(x){return x.checked});try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}})});
+$("clr").addEventListener("click",function(){Array.prototype.forEach.call(cb,function(c){c.checked=false});try{localStorage.removeItem(KEY)}catch(e){}});
+fetch("/api/partner-me").then(function(r){if(r.status===401)throw 0;$("gate").hidden=true;$("main").hidden=false;showMod((location.hash||"#video").slice(1));render();$("tm").textContent="Scene 1 of "+S.length}).catch(function(){});
+document.getElementById("y")&&(document.getElementById("y").textContent=new Date().getFullYear());
+})();
+</script><script src="/fx.js" defer></script></body></html>

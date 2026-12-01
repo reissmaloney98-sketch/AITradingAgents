@@ -1,0 +1,15 @@
+# Full Python dependency list (versions as installed on the MacBook, 2026-12-01).
+# pyproject.toml lists the core deps; requirements.txt only has truststore.
+# Install on any machine:  pip install -r requirements-full.txt
+anthropic==2.14.0
+redis==8.2.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+sqlalchemy==2.1.9
+pandas==3.1.1
+numpy==2.5.5
+python-dotenv==1.2.4
+telethon==1.46.0
+truststore==0.10.5
+certifi
+pytest==9.2.0

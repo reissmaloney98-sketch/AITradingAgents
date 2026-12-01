@@ -1,0 +1,2 @@
+/* Privacy-friendly page-view counter: no cookies, no IP stored. Respects Do Not Track. */
+(function(){try{if(navigator.doNotTrack==="1"||location.pathname.indexOf("/admin")===0)return;var u=new URLSearchParams(location.search),sv=(u.get("src")||u.get("utm_source")||"").toLowerCase().replace(/[^a-z0-9._-]/g,"").slice(0,30);var b=JSON.stringify({p:location.pathname,r:document.referrer,s:sv,w:innerWidth});if(navigator.sendBeacon){navigator.sendBeacon("/api/t",new Blob([b],{type:"application/json"}))}else{fetch("/api/t",{method:"POST",body:b,keepalive:true})}}catch(e){}})();

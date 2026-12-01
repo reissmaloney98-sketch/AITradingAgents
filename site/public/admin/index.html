@@ -1,0 +1,104 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin | AI Trading Agents</title><link rel="stylesheet" href="/admin/admin.css"></head>
+<body>
+<header><div><span class="logo"><b>AI</b> Trading Agents</span><span class="tag">Admin</span></div><div><button class="ghost" id="refresh">Refresh</button> <button class="ghost" id="logout">Sign out</button></div></header>
+<nav class="tabs"><button data-t="overview" class="on">Overview</button><button data-t="sales">Sales</button><button data-t="waitlist">Enquiries</button><button data-t="partners">Partners</button><span class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Marketing &amp; Media ▾</button><span class="ddm" role="menu"><button data-t="media" role="menuitem">Social media videos</button><button data-t="results" role="menuitem">Trading results &amp; updates</button></span></span></nav>
+<main>
+<section id="t-overview">
+ <div class="row"><span class="muted">Website activity</span><select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+ <div class="grid" id="kpis"></div>
+ <div class="panel"><h2>Visitors and page views per day</h2><svg class="chart" id="chart" viewBox="0 0 900 190" preserveAspectRatio="none"></svg><div class="muted" style="font-size:12px;margin-top:6px"><span style="color:var(--cy)">■</span> unique visitors &nbsp; <span style="color:var(--vi)">━</span> page views</div></div>
+ <div class="panel"><h2>Funnel (unique visitors in range)</h2><div class="funnel" id="funnel"></div></div>
+ <div class="two">
+  <div class="panel"><h2>Top pages</h2><div id="pages"></div></div>
+  <div class="panel"><h2>Where visitors come from</h2><div id="refs"></div></div>
+  <div class="panel"><h2>Countries</h2><div id="countries"></div></div>
+  <div class="panel"><h2>Devices</h2><div id="devices"></div></div>
+ </div>
+ <p class="muted" style="font-size:12px">Counted without cookies. No IP addresses are stored. Unique visitors use a one-way hash that changes every day, so a returning visitor on a different day counts again.</p>
+</section>
+<section id="t-sales" hidden>
+ <div class="panel"><h2>Software email checklist</h2><p class="muted" style="font-size:12px">Tick Verified only after you have checked the payment on Solscan. Then press Send software email. Each buyer is emailed once.</p><div id="deliverList"></div></div>
+ <div class="row"><span class="muted">Crypto payment confirmations (USDT on Solana). Always check the transaction in your wallet before you send a download.</span><button class="ghost" data-csv="payment">Export CSV</button></div>
+ <div class="panel tbl"><table><thead><tr><th>When</th><th>Email</th><th>Plan</th><th>Transaction</th><th>Status</th><th>Actions</th></tr></thead><tbody id="payBody"></tbody></table></div>
+</section>
+<section id="t-waitlist" hidden>
+ <div class="row"><span class="muted" id="wlCount"></span><button class="ghost" data-csv="waitlist">Export CSV</button></div>
+ <div class="panel tbl"><table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Interested in</th><th>Broker</th><th>Account</th><th>Experience</th><th>Message</th><th>Consent</th><th>Actions</th></tr></thead><tbody id="wlBody"></tbody></table></div>
+</section>
+<section id="t-partners" hidden>
+ <div class="row"><span class="muted" id="ptCount"></span></div>
+ <h3>Applications</h3>
+ <div class="panel tbl"><table><thead><tr><th>Actions</th><th>When</th><th>Name</th><th>Email</th><th>Platform</th><th>Profile</th><th>Audience</th><th>Niche</th><th>Experience</th><th>Type</th><th>Country</th><th>Pitch</th><th>Status</th></tr></thead><tbody id="apBody"></tbody></table></div>
+ <h3>Partners</h3>
+ <div class="panel tbl"><table><thead><tr><th>Actions</th><th>Name</th><th>Link code</th><th>Status</th><th>Clicks</th><th>Sales</th><th>Rate</th><th>Earned</th><th>Paid</th><th>Due</th><th>Flags</th></tr></thead><tbody id="ptBody"></tbody></table></div>
+</section>
+<section id="t-results" hidden>
+ <div class="row"><span class="muted" id="rsCount"></span><span><a class="ghostlink" href="/results.html" target="_blank" rel="noopener">View public page ↗</a> <button class="ghost" id="rsNew">New entry</button></span></div>
+ <div class="panel"><h2>Live account results section</h2><label class="sw"><input type="checkbox" id="rsLive"> Show live results (turn on only when a live account is being reported). While off, the public page shows <b>Coming soon</b> and hides every live entry.</label></div>
+ <div class="panel"><h2>Automatic sync from your Mac</h2><p class="muted" style="font-size:12px">The Mac script <code>scripts/results_sync.py</code> sends closed trades from your dashboard every 10 minutes. Put this token in <code>~/trading-system/.env</code> as <code>TSYS_RESULTS_TOKEN=…</code>. Keep it private: anyone with it can add draft trades.</p>
+ <div class="row"><input id="rsTok" readonly type="password" style="flex:1;min-width:220px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px"><span><button class="ghost" id="rsTokShow">Show</button> <button class="ghost" id="rsTokCopy">Copy</button></span></div>
+ <label class="sw"><input type="checkbox" id="rsAuto"> Publish synced trades straight away. Leave off to review each one first (recommended).</label></div>
+<div class="panel" id="rsEditor" hidden><h2>Entry</h2>
+  <div class="form">
+   <label>Type<select id="re-kind"><option value="trade">Trade</option><option value="summary">Day / period summary</option><option value="screenshot">Screenshot</option><option value="video">Video</option><option value="announcement">Announcement</option></select></label>
+   <label>Title<input id="re-title" maxlength="140" placeholder="e.g. XAUUSD buy 0.01"></label>
+   <label class="wide">Caption / description<textarea id="re-caption" maxlength="1200"></textarea></label>
+   <label>Date and time (MT5 time)<input type="datetime-local" id="re-date"></label>
+   <label>Account<select id="re-account"><option value="demo">Demo</option><option value="live">Live</option></select></label>
+   <label data-for="trade summary">Instrument<input id="re-instrument" placeholder="XAUUSD"></label>
+   <label data-for="trade summary">Agent<input id="re-agent" list="re-agents" placeholder="AI Trading Agents"><datalist id="re-agents"></datalist></label>
+   <label data-for="trade">Side<select id="re-side"><option value="">–</option><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+   <label data-for="trade">Volume (lots)<input id="re-volume" inputmode="decimal"></label>
+   <label data-for="trade">Entry price<input id="re-entry" inputmode="decimal"></label>
+   <label data-for="trade">Exit price<input id="re-exit" inputmode="decimal"></label>
+   <label data-for="trade summary">Profit / loss £ (as in MT5)<input id="re-pnl" inputmode="decimal"></label>
+   <label data-for="trade summary announcement">Status<input id="re-status" placeholder="Closed"></label>
+   <label data-for="trade">MT5 ticket (stops duplicates)<input id="re-ticket"></label>
+   <label>Gallery category<select id="re-category"><option value="">None</option><option value="mt5">MT5 results</option><option value="win">Profitable trade</option><option value="loss">Losing trade</option><option value="agent">Agent activity</option><option value="dashboard">Dashboard</option><option value="account">Account performance</option></select></label>
+   <div class="wide"><span class="lbl">Screenshots (resized to WebP automatically)</span><div id="re-imgs" class="thumbs"></div><input type="file" id="re-files" accept="image/*" multiple></div>
+   <div class="wide" data-for="video"><span class="lbl">Video (MP4 recommended, up to 300 MB; a thumbnail is made automatically)</span><input type="file" id="re-vfile" accept="video/mp4,video/webm,video/quicktime"><input id="re-video" placeholder="/api/media?id=…" style="margin-top:6px"><input id="re-poster" placeholder="Thumbnail URL" style="margin-top:6px"></div>
+   <label class="chk"><input type="checkbox" id="re-featured"> Featured (shown first on the page and the homepage)</label>
+   <label class="chk"><input type="checkbox" id="re-published"> Published</label>
+   <label>Schedule (optional, publishes at this time)<input type="datetime-local" id="re-publishAt"></label>
+  </div>
+  <p class="muted" id="rsUp" style="font-size:12px"></p>
+  <div class="row"><span class="muted" style="font-size:12px">Only enter figures from your MT5 history. Demo results must stay labelled Demo.</span><span><button class="ghost" id="rsCancel">Cancel</button> <button id="rsSave">Save entry</button></span></div>
+ </div>
+ <div class="panel"><h2>Import from MT5 history</h2><p class="muted" style="font-size:12px">In MT5 on your computer open Toolbox → History, choose Positions, select the rows (Cmd/Ctrl+A), copy, and paste here with the header row. Each closed trade becomes a <b>draft</b> for you to check and publish. Trades already added (same ticket) are skipped. The agent is read from the order comment. Never paste account numbers or passwords.</p>
+  <textarea id="rsImport" placeholder="Time&#9;Position&#9;Symbol&#9;Type&#9;Volume&#9;Price&#9;S / L&#9;T / P&#9;Time&#9;Price&#9;Commission&#9;Swap&#9;Profit&#9;Comment"></textarea>
+  <div class="row"><select id="rsImportAcct"><option value="demo">These are demo trades</option><option value="live">These are live trades</option></select><button id="rsImportBtn">Import as drafts</button></div></div>
+ <div class="panel tbl"><table><thead><tr><th>Date</th><th>Type</th><th>Title</th><th>Account</th><th>Agent</th><th>P/L</th><th>State</th><th>Actions</th></tr></thead><tbody id="rsBody"></tbody></table></div>
+</section>
+<section id="t-media" hidden>
+ <div class="mhead"><div><h2 style="margin:0">Social media videos</h2><span class="muted" id="mCount"></span></div><button id="mUpload" class="primary">+ Upload video</button></div>
+ <p class="muted" style="font-size:12px;margin:4px 0 14px">Your private library of explanation and promotional videos for TikTok, Instagram and other platforms. Nothing here is posted automatically or shown on the public website. Trading results live separately under Marketing &amp; Media → Trading results &amp; updates.</p>
+ <div class="mfilters"><input id="mQ" type="search" placeholder="Search titles, captions, tags"><select id="mCat"><option value="">All categories</option></select><select id="mStat"><option value="">Any status</option><option value="draft">Draft</option><option value="ready">Ready to post</option><option value="published">Published</option></select><select id="mPlat"><option value="">Any platform</option></select></div>
+ <div class="mchips" id="mChips"></div>
+ <div class="mgrid" id="mGrid"></div>
+</section>
+</main>
+<div class="mmodal" id="mView" hidden><div class="mbox wide"><button class="mx" data-mclose>×</button><div class="mview"><div class="mplayer"><video id="mvVideo" controls playsinline preload="metadata"></video></div><div class="mprep" id="mvPrep"></div></div></div></div>
+<div class="mmodal" id="mEdit" hidden><div class="mbox"><button class="mx" data-mclose>×</button><h2 id="meTitle">Upload video</h2>
+ <div class="medit"><div class="mepv"><div class="drop" id="meDrop"><input type="file" id="meFile" accept="video/mp4,video/quicktime,video/webm,video/x-m4v,.mp4,.mov,.m4v,.webm"><p><b>Choose a video</b> or drop it here<br><span class="muted">MP4, MOV, M4V or WebM · up to 500 MB</span></p></div>
+  <video id="mePrev" controls playsinline preload="metadata" hidden></video>
+  <div class="row" style="margin-top:8px"><span class="muted" id="meInfo" style="font-size:12px"></span><button class="ghost" id="meThumb" type="button" hidden>Use this frame as thumbnail</button></div>
+  <img id="meThumbImg" alt="Thumbnail" hidden>
+  <div class="prog" id="meProg" hidden><i></i><span></span></div></div>
+ <div class="form mform">
+  <label class="wide">Title<input id="me-title" maxlength="140" placeholder="e.g. How the 17 agents work together"></label>
+  <label>Category<select id="me-category"></select></label>
+  <label>Status<select id="me-status"><option value="draft">Draft</option><option value="ready">Ready to post</option><option value="published">Published</option></select></label>
+  <div class="wide"><span class="lbl">Platforms</span><div id="me-platforms" class="plats"></div></div>
+  <label class="wide">Description<textarea id="me-description" maxlength="2000" placeholder="What this video shows"></textarea></label>
+  <label class="wide">Tags (comma separated)<input id="me-tags" placeholder="agents, dashboard, gold"></label>
+  <h3 class="wide" style="margin:8px 0 0">Publishing preparation</h3>
+  <label class="wide">Suggested post title<input id="me-postTitle" maxlength="150"></label>
+  <label class="wide">TikTok caption<textarea id="me-tiktokCaption" maxlength="2200"></textarea></label>
+  <label class="wide">Instagram caption<textarea id="me-instagramCaption" maxlength="2200"></textarea></label>
+  <label class="wide">Hashtags<input id="me-hashtags" maxlength="600" placeholder="#aitrading #mt5 #forex"></label>
+  <label>Call to action<input id="me-cta" maxlength="200" placeholder='Comment "AGENT" for the link'></label>
+  <label>Website link<select id="me-link"><option>https://aitradingagents.dev/</option><option>https://aitradingagents.dev/pricing.html</option><option>https://aitradingagents.dev/results.html</option><option>https://aitradingagents.dev/partners.html</option><option>https://aitradingagents.dev/checkout.html</option></select></label>
+ </div></div>
+ <div class="row" style="margin-top:12px"><span class="muted" id="meErr" style="color:var(--bad)"></span><span><button class="ghost" data-mclose>Cancel</button> <button class="primary" id="meSave">Save</button></span></div>
+</div></div><div id="msg"></div>
+<script src="/admin/admin.js"></script><script src="/admin/results-admin.js"></script><script src="/admin/media-admin.js"></script></body></html>

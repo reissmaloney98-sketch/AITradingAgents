@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay by Crypto | AI Trading Agents</title>
+<link rel="canonical" href="https://aitradingagents.dev/checkout.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AI Trading Agents"><meta property="og:url" content="https://aitradingagents.dev/checkout.html"><meta property="og:image" content="https://aitradingagents.dev/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Pay for AI Trading Agents by crypto. A team of AI trading agents for MetaTrader 5. Follow Telegram signal channels automatically, let agents find their own setups, and keep every trade behind a hard risk engine. Demo-first.">
+<meta property="og:title" content="AI Trading Agents">
+<meta property="og:description" content="Automated MT5 trading with Telegram signal following, AI review and a hard risk engine. Demo-first.">
+<meta name="theme-color" content="#07100d">
+<style>
+:root{--bg:#07100d;--panel:#0d1a15;--line:#1d3329;--ink:#e6f4ee;--mut:#93ada2;--g:#46d39a;--a:#f2b84b;--r:#ff6b6b;--b:#58b6ff}
+@media(prefers-color-scheme:light){:root:not([data-force]){}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#0f2a20 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--g),var(--b),var(--a),var(--g));display:inline-block}
+nav a.btn{font-size:14px}
+.btn{display:inline-block;background:var(--g);color:#04110b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:56px 0 40px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--g);border-radius:99px;padding:4px 14px;font-size:13px;margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--g)}
+.lead{color:var(--mut);font-size:clamp(17px,2.4vw,20px);max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:680px;margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{width:30px;height:30px;border-radius:50%;background:#12291f;color:var(--g);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #12241c}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.flow svg{min-width:720px;width:100%;height:auto;display:block}
+.two{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.risk{background:#1a1410;border:1px solid #4a3a1c;border-radius:14px;padding:18px;color:#e9d9b5;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+input[type=email]{flex:1 1 260px;max-width:360px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:#12291f;color:var(--g);border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+
+.price{font-size:42px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+.price small{font-size:16px;color:var(--mut);font-weight:500}
+.plan{display:flex;flex-direction:column}
+.plan.best{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.plan .btn{margin-top:18px;text-align:center}
+select{padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font-size:16px}
+.steps li{margin-bottom:8px}
+
+.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;background:#0a1511;border:1px solid var(--line);border-radius:10px;padding:12px}
+.amt{font-size:30px;font-weight:800;margin:4px 0}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.opts button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
+.opts button.on{border-color:var(--g);color:var(--g)}
+.prods{display:grid;gap:10px;margin:12px 0}
+.prods button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit}
+.prods button b{font-size:16px}.prods button .pr{font-weight:800;font-size:16px;text-align:right}
+.prods button small{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.4}
+.prods button .badge2{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1a1205;background:#f5c26b;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.prods button.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset}.prods button.on .pr{color:var(--g)}
+input[type=text]{flex:1 1 260px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0a1511;color:var(--ink);font-size:16px}
+form.col{flex-direction:column;align-items:stretch;justify-content:flex-start;max-width:520px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);max-width:calc(100% - 32px);background:#f5c26b;color:#1a1205;font-weight:700;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.qrnote{background:#1a1410;border:1px solid #4a3a1c;border-radius:10px;padding:12px 14px;color:#f1e2bd;font-size:14px;margin-top:14px}
+.netwarn{background:#2a1a10;border:1px solid #f5c26b;border-radius:10px;padding:12px 14px;color:#ffe9b8;font-size:14px;margin-top:12px}
+</style>
+<link rel="stylesheet" href="/theme.css"></head>
+<body>
+<div id="soonbar" style="background:linear-gradient(90deg,#f5c26b,#ffdf9e);color:#1a1205;text-align:center;padding:10px 14px;font:800 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase">Early access · available now</div>
+
+<div class="wrap">
+<nav><a class="logo" href="/" style="text-decoration:none;color:inherit"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#27e6ff"/><stop offset=".55" stop-color="#6a8bff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" stroke="url(#lg)" stroke-width="2.4" fill="rgba(39,230,255,.06)"/><path d="M14 33 24 13l10 20M18 27h12" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="13" r="3.2" fill="#f5c26b"/><circle cx="14" cy="33" r="2" fill="#27e6ff"/><circle cx="34" cy="33" r="2" fill="#8b5cff"/></svg><span><b>AI</b> Trading Agents</span></a><span style="display:flex;align-items:center"><a class="navlink" href="/results.html"><span class="dsk">Trading </span>Results</a><a class="navlink" href="/partners.html">Creators<span class="dsk"> &amp; Partnerships</span></a><a class="btn ghost" href="/pricing.html">Back to pricing</a></span></nav>
+
+<header class="hero" style="padding-bottom:20px">
+<div class="tag">Early access · pay by crypto</div>
+<h1>Pay by <em>crypto</em></h1>
+<p class="lead">Send the exact amount to the wallet below, then confirm with your email and transaction ID. We check the payment and email your download link and licence, normally within 30 to 60 minutes.</p>
+</header>
+
+<section>
+<div class="two">
+<div class="card">
+<h3>1. Choose your package</h3>
+<p class="note" style="margin:4px 0 0">One-time payment. No subscription, no renewals.</p>
+<div class="prods" id="plans" role="radiogroup" aria-label="Package">
+<button type="button" role="radio" data-plan="bundle"><span><b>All-in-One</b><span class="badge2">Best value</span></span><span class="pr" data-p="bundle">£249</span><small>AI agents, dashboards and the Telegram Signal Copier together. Save £29 against buying both.</small></button>
+<button type="button" role="radio" data-plan="agents"><span><b>AI Agents</b></span><span class="pr" data-p="agents">£199</span><small>The multi-agent trading floor, Command Centre, Market Intelligence news agent and dashboards.</small></button>
+<button type="button" role="radio" data-plan="copier"><span><b>Signal Copier</b></span><span class="pr" data-p="copier">£79</span><small>Copies signals from Telegram channels you choose into MetaTrader 5, with your own risk limits.</small></button>
+</div>
+<div class="promo" style="margin-top:14px"><label for="promo" style="font-size:14px;color:var(--mut)">Promo code</label>
+<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><input id="promo" type="text" autocomplete="off" placeholder="e.g. AGENT40" style="flex:1 1 160px;min-width:0;text-transform:uppercase" aria-label="Promo code"><button class="btn ghost" id="promoBtn" type="button">Apply</button></div>
+<div class="note" id="promoMsg" style="margin-top:6px" aria-live="polite"></div></div>
+<h3 style="margin-top:20px">2. Choose coin and network</h3>
+<div class="opts" id="coins"></div>
+<p class="note" id="rec">Amounts are in a USD-pegged stablecoin so the price doesn't move while you pay. The equivalent of the GBP price is shown below.</p>
+</div>
+<div class="card" id="pay">
+<h3>3. Send payment</h3>
+<div class="amt" id="amt">-</div>
+<div class="note" id="net"></div>
+<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><img id="qr" alt="QR code for the wallet address" style="width:150px;height:150px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:6px;flex:none" hidden><div class="addr" id="addr" style="flex:1 1 220px">-</div></div>
+<div class="netwarn"><strong>Send USDT on the Solana network only.</strong> Any other network, or any other coin, and the funds are lost.</div><div class="qrnote"><strong>Once you have paid, scroll down and confirm your payment</strong> with your email and transaction ID. You will then receive a confirmation email, and the software once the payment is verified.</div><div class="cta" style="justify-content:flex-start;margin-top:12px"><button class="btn" id="copy" type="button">Copy address</button></div>
+<p class="note"><strong>Send only the coin and network shown.</strong> Funds sent on a different network are lost and cannot be recovered. Copy the address, don't retype it, and send a small test first if you're unsure.</p>
+<details id="howtopay" style="margin-top:14px"><summary>New to crypto? How to pay with USDT on Solana, step by step</summary>
+<ol class="steps" style="color:var(--mut);padding-left:20px;margin:12px 0 0">
+<li><strong>Get USDT.</strong> Use a crypto exchange app that is available in your country and lets you <em>withdraw USDT on the Solana network</em>. In the UK, Crypto.com and Kraken both offer this at the time of writing. Or, if you already have a self-custody wallet such as Phantom, send USDT from there. These are examples only: we are not affiliated with any of them and this is not a recommendation. Check the exchange is right for you, and that it supports USDT on Solana, before you buy.</li>
+<li><strong>Buy a little more than the price.</strong> Exchanges charge a withdrawal fee, usually a small amount of USDT. The amount <em>we receive</em> must match the amount shown above, so add the fee on top.</li>
+<li><strong>Withdraw to our address.</strong> In the app choose USDT, then Withdraw or Send, then External wallet. Paste the address above (use the Copy button). For the network choose <strong>Solana (SOL / SPL)</strong>. Never choose Ethereum (ERC20), Tron (TRC20) or BNB Chain (BEP20): those payments cannot be recovered.</li>
+<li><strong>Saving a new address.</strong> Some exchanges ask you to save a new withdrawal address first and may hold it for a short time before you can send. That is normal security.</li>
+<li><strong>Copy the transaction ID.</strong> When the withdrawal shows as completed, open it and copy the transaction ID (also called TxID, transaction hash or signature). Paste it in step 4 below with your email.</li>
+<li><strong>First time?</strong> Send a small test amount first, then the rest. Use the same email and paste both transaction IDs.</li>
+</ol>
+<p style="margin-top:10px">We will never message you first asking for payment, and never ask you to send to any address other than the one on this page. Questions before you pay? Email <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a>.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="confirm">
+<h2>4. Confirm your payment</h2>
+<p class="sub">After sending, enter your details so we can match the payment.</p>
+<form class="col" name="crypto-payment" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
+<input type="hidden" name="form-name" value="crypto-payment">
+<p style="display:none"><label>Leave blank <input name="bot-field"></label></p>
+<input type="email" name="email" required placeholder="Your email (download link goes here)" aria-label="Email">
+<input type="text" name="plan" id="f_plan" readonly aria-label="Package">
+<input type="hidden" name="product" id="f_product" value="bundle">
+<input type="hidden" name="promo" id="f_promo" value="">
+<input type="text" name="coin" id="f_coin" readonly aria-label="Coin and network">
+<input type="text" name="txid" required placeholder="Transaction ID / hash" aria-label="Transaction ID">
+<label style="font-size:14px;color:var(--mut)"><input type="checkbox" name="agree_terms" required> I agree to the <a href="/terms.html">Terms</a>, <a href="/privacy.html">Privacy Policy</a> and <a href="/risk.html">Risk Warning</a>.</label>
+<label style="font-size:14px;color:var(--mut)"><input type="checkbox" name="waive_cancel" required> I ask for immediate access to the software and understand I lose my 14-day right to cancel once the download is sent (<a href="/refunds.html">details</a>).</label>
+<button class="btn" type="submit">I've sent the payment</button>
+</form>
+<p class="note">Your download link and licence are emailed within 30 to 60 minutes of confirmed payment. If we miss that, you get a full refund. We never ask for your keys or passwords.</p>
+</section>
+
+<section>
+<div class="risk"><strong>Please read.</strong> Crypto payments are final and non-reversible. Make sure the amount, coin and network match exactly. This is software, not financial advice. Trading leveraged products carries a high risk of loss and no profit is promised or implied. See our <a href="/terms.html">terms</a>, <a href="/refunds.html">refund policy</a> and <a href="/risk.html">risk warning</a>.</div>
+</section>
+
+<footer>© <span id="y"></span> AI Trading Agents · <a href="mailto:hello@aitradingagents.dev">hello@aitradingagents.dev</a> · <a href="/">Home</a><br><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refunds.html">Refunds</a> · <a href="/risk.html">Risk warning</a> · <a href="/licence.html">Licence</a><a href="/results.html">Trading results</a> · <a href="/partners.html">Partners</a></footer>
+</div>
+<script>
+/* ===== EDIT HERE: your receiving wallets. Leave a value as "" to hide that option. ===== */
+var WALLETS=[
+ {id:"usdt-sol",label:"USDT (Solana)",addr:"cxNo197cs6Wrppgn5hYw4YqyzEZpa5Jo2wG12iLDKJs"}
+];
+/* USD equivalents of the GBP prices for stablecoins; update if GBP/USD moves a lot */
+/* Keep in sync with netlify/functions/_lib/products.mts */
+var PRICE={bundle:{name:"All-in-One",gbp:249,usd:335},agents:{name:"AI Agents",gbp:199,usd:268},copier:{name:"Signal Copier",gbp:79,usd:106}};
+/* Promo codes: percent off. Keep in sync with PROMOS in netlify/functions/submit.mts */
+var PROMOS={"AGENT40":40};
+/* ======================================================================================= */
+document.getElementById('y').textContent=new Date().getFullYear();
+var live=WALLETS.filter(function(w){return w.addr&&w.addr.length>10;});
+var qs=new URLSearchParams(location.search);
+var plan=qs.get('product')||qs.get('plan')||'bundle';if(plan==='one-time'||plan==='all-in-one')plan='bundle';if(!PRICE[plan])plan='bundle';
+var coin=live[0]||null;
+var promo='';
+function priceOf(id){var p=PRICE[id],off=promo?PROMOS[promo]:0;return{gbp:Math.round(p.gbp*(100-off))/100,usd:Math.round(p.usd*(100-off)/100),off:off};}
+function cur(){return priceOf(plan);}
+function gbpTxt(v){return'£'+(v%1?v.toFixed(2):v);}
+function amtText(){
+ var c=cur();
+ if(!coin)return gbpTxt(c.gbp);
+ if(coin.id==='btc')return gbpTxt(c.gbp)+' in BTC';
+ return c.usd+' '+coin.label.split(' ')[0]+'  (≈ '+gbpTxt(c.gbp)+')';
+}
+function applyPromo(code,quiet){
+ code=String(code||'').trim().toUpperCase();var m=document.getElementById('promoMsg');
+ if(!code){promo='';m.textContent='';render();return;}
+ if(PROMOS[code]){promo=code;m.style.color='var(--g,#00dca9)';m.textContent='Code '+code+' applied: '+PROMOS[code]+'% off. Send the new amount shown.';}
+ else{promo='';if(!quiet){m.style.color='#ff8f8f';m.textContent='That code is not valid.';}}
+ render();
+}
+function render(){
+ document.querySelectorAll('#plans button').forEach(function(b){var on=b.dataset.plan===plan;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
+ document.querySelectorAll('#plans .pr').forEach(function(e){var id=e.dataset.p,v=priceOf(id);e.innerHTML=v.off?'<s style="opacity:.55;font-weight:500">£'+PRICE[id].gbp+'</s> '+gbpTxt(v.gbp):'£'+PRICE[id].gbp;});
+ document.getElementById('f_product').value=plan;
+ document.querySelectorAll('#coins button').forEach(function(b){b.classList.toggle('on',coin&&b.dataset.id===coin.id);});
+ var a=document.getElementById('addr');
+ if(!coin){document.getElementById('amt').textContent='Payments opening soon';a.textContent='Crypto payments are not open yet. Leave your details on the pricing page and we will email you when they are.';document.getElementById('copy').style.display='none';document.getElementById('qr').hidden=true;return;}
+ document.getElementById('amt').textContent=amtText();
+ document.getElementById('net').textContent='Network: '+coin.label+(coin.id==='btc'?'. Check the live GBP rate and send the matching BTC amount.':'');
+ a.textContent=coin.addr;
+ var qr=document.getElementById('qr');
+ /* QR is a local file generated from the wallet address. If you change the wallet, regenerate public/wallet-qr.svg. */
+ qr.src='/wallet-qr.svg';
+ qr.hidden=false;
+ var c=cur(),P=PRICE[plan];document.getElementById('f_plan').value=P.name+' one-time £'+P.gbp+(promo?(', '+promo+' −'+c.off+'% = '+gbpTxt(c.gbp)):'')+' ('+c.usd+' USDT)';
+ document.getElementById('f_promo').value=promo;
+ document.getElementById('f_coin').value=coin.label;
+}
+var cw=document.getElementById('coins');
+live.forEach(function(w){var b=document.createElement('button');b.type='button';b.textContent=w.label;b.dataset.id=w.id;b.onclick=function(){coin=w;render();};cw.appendChild(b);});
+document.querySelectorAll('#plans button').forEach(function(b){b.onclick=function(){plan=b.dataset.plan;try{history.replaceState(null,'','?product='+plan+(promo?'&code='+promo:''))}catch(e){}render();};});
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('show');},7000);}
+document.getElementById('copy').onclick=function(){if(!coin)return;var t=coin.addr,btn=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy address';},1500);toast('Address copied. Send USDT on the SOLANA network only, then scroll down and confirm your payment with your transaction ID.');}).catch(function(){var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Address selected. Copy it, send USDT on the SOLANA network only, then confirm below.');});};
+document.getElementById('promoBtn').onclick=function(){applyPromo(document.getElementById('promo').value);};
+document.getElementById('promo').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyPromo(this.value);}});
+render();
+(function(){var q=new URLSearchParams(location.search).get('code');if(q){document.getElementById('promo').value=q.toUpperCase();applyPromo(q,true);}})();
+</script>
+<script src="/fx.js" defer></script><script src="/partner-ref.js" defer></script><script src="/track.js" defer></script><script src="/forms.js" defer></script><div id="toast" class="toast" role="status" aria-live="polite"></div></body>
+</html>

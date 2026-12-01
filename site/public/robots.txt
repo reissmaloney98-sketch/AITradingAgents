@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /thanks.html
+Disallow: /.netlify/
+
+Sitemap: https://aitradingagents.dev/sitemap.xml
