@@ -5,6 +5,7 @@
 //| tsys/account.txt (equity + open positions) for reconciliation.    |
 //| Runs on DEMO accounts. REFUSES a live (real-money) account unless |
 //| you set the input AllowLive = true yourself (default false).      |
+//| Copier isolation: the safety net skips TG_Bridge (CopierMagic) trades. |
 //| 1.40: action=modify / action=close for the system's OWN positions |
 //|       (never widens a stop), and tsys/positions.csv with comments. |
 //+------------------------------------------------------------------+
@@ -18,6 +19,7 @@ input int    DeviationPts = 50;
 input int    MaxAgeSec    = 120;     // order file older than this is refused
 input double SafetySLPct  = 0.5;     // safety net: SL distance (% of open price) if a position has none
 input double SafetyTPPct  = 1.0;     // safety net: TP distance (% of open price) if a position has none
+input long   CopierMagic  = 26112026;  // magic of the Telegram copier (TG_Bridge): the safety net never touches these
 
 CTrade trade;
 datetime lastAcct = 0;
@@ -319,6 +321,7 @@ void SafetyNet()
    {
       ulong tk = PositionGetTicket(i);
       if(tk == 0) continue;
+      if(CopierMagic != 0 && PositionGetInteger(POSITION_MAGIC) == CopierMagic) continue;   // copier trades belong to TG_Bridge
       double sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP);
       if(sl > 0 && tp > 0) continue;
       string sym = PositionGetString(POSITION_SYMBOL);

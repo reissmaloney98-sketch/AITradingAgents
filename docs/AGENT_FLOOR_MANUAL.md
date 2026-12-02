@@ -458,7 +458,7 @@ Only after you have run it on a **demo account for at least 4 to 8 weeks** and r
 ### 16.2 What it does with each message
 - **Opens a trade** within seconds of a clear signal: direction, symbol (gold and index names understood), entry or entry zone, stop loss and up to four take profits.
 - **Fills gaps instead of skipping:** no stop loss gets one 0.5% from entry; no take profit gets one at 1.5 times the stop distance. Levels from the channel always take priority.
-- **Follows updates:** moves the stop loss, moves take profits, moves to breakeven.
+- **Follows updates:** moves the stop loss, moves take profits, moves to breakeven, but **only when the channel posts that instruction**. The copier never moves a stop loss on its own (no automatic breakeven, no trailing, nothing triggered by price or by a take profit being hit). A post that only says a take profit was hit changes nothing.
 - **Closes** when the channel posts a clear close (such as "close now" or "exit all now"), including as a reply to the original post. It ignores chatter such as "we will close the week strong".
 - **Guards:** entry-drift guard, stale-message guard (nothing is opened from an old message), duplicate guard across channels, a limit on open positions, a maximum-loss guard per signal, and checks that stop and target prices fit the instrument.
 - **Optional AI reading:** with `TSYS_ANTHROPIC_API_KEY` set, it also reads oddly worded messages. Without it, it uses rules only.
@@ -472,7 +472,6 @@ Only after you have run it on a **demo account for at least 4 to 8 weeks** and r
 | `MaxDriftPct` | 0.1 | Skip if price moved this percent from the stated entry |
 | `MaxPositions` | 6 | Maximum open positions from this add-on |
 | `AllowLive` | false | Must be true to run on a live account |
-| `AutoBreakeven` | true | Move the stop to entry when price reaches TP1 |
 | `MaxLossPct` | 20 | Skip if even the smallest lot would risk more than this percent |
 | `Suffix` | blank | Your broker's symbol suffix, for example `+` or `.r` |
 
@@ -614,7 +613,7 @@ The programs run on your computer or server, and your phone is a window onto the
 4. MT5 can send you notifications about trading activity. The options are in the app's settings, and the menu names differ slightly by phone and app version.
 5. To change a trade by hand, tap it and choose **Modify** (stop loss and take profit) or **Close**.
 
-**Who is in charge of each trade?** You can leave the agents and the copier to manage it, or step in yourself. If you move a stop by hand, the live copier add-on may move it again when the channel posts its next update. If you want full manual control of a trade, close it, or stop the programs. The kill switch (`python3 scripts/kill.py on`) stops all new orders but does not close trades already open.
+**Who is in charge of each trade?** The copier manages only its own trades (magic number 26112026) and the agents manage only theirs: the agents' safety net skips copier trades. You can leave both to manage, or step in yourself. If you move a stop by hand, the live copier add-on may move it again when the channel posts its next update. If you want full manual control of a trade, close it, or stop the programs. The kill switch (`python3 scripts/kill.py on`) stops all new orders but does not close trades already open.
 
 ### 18.4 How fast is the copying?
 Copying is automatic. When a clear signal appears in a channel, the system reads it and sends the order to MT5, with the stop loss and take profit already attached, typically within seconds. There is no human typing delay, which keeps your entry as close to the trader's entry as an automated system can. It can't remove spread, slippage or a fast market. The Signal Copier never opens a trade from a post older than 2 minutes, and its entry-drift guard skips a trade if price has already moved more than `MaxDriftPct` (0.1% by default) from the signal's entry. A faster entry doesn't make a channel's call profitable, and nothing here promises a profit.

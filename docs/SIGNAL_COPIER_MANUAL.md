@@ -151,7 +151,7 @@ Leave the window open. To stop it, press **Ctrl + C**, or run `./stop.sh` (Windo
 
 - **Opens a trade** within seconds of a clear signal: direction, symbol (gold and index names understood), entry or entry zone, stop loss and up to four take profits.
 - **Fills gaps instead of skipping:** a signal with no stop loss gets one 0.5% from entry; one with no take profit gets one at 1.5 times the stop distance. Levels from the channel always take priority.
-- **Follows updates:** moves the stop loss, moves take profits, moves to breakeven.
+- **Follows updates:** moves the stop loss, moves take profits, moves to breakeven, but **only when the channel posts that instruction**. The copier never moves a stop loss on its own (no automatic breakeven, no trailing, nothing triggered by price or by a take profit being hit). A post that only says a take profit was hit changes nothing.
 - **Closes** when the channel posts a clear close (such as "close now" or "exit all now"), including as a reply to the original post. It ignores chatter such as "we will close the week strong".
 - **Guards that skip a trade:**
   - **Stale message:** it never opens a trade from a post older than 2 minutes (for example, one delivered late after a reconnect), and ignores updates older than 15 minutes.
@@ -174,7 +174,6 @@ Change these in MT5: right-click the chart, **Expert list**, select TG_Bridge, *
 | `MaxDriftPct` | 0.1 | Skip if price moved this percent from the stated entry |
 | `MaxPositions` | 6 | Maximum open positions from this add-on |
 | `AllowLive` | false | Must be true to run on a live account |
-| `AutoBreakeven` | true | Move the stop to entry when price reaches TP1 |
 | `MaxLossPct` | 20 | Skip if even the smallest lot would risk more than this percent |
 | `Suffix` | blank | Your broker's symbol suffix, for example `+` or `.r` |
 
