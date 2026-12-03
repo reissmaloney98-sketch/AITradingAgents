@@ -22,7 +22,7 @@ D = FILES / "tsys"
 
 async def main():
     s = get_settings()
-    data = ROOT / "data"
+    data = trading_mode.data_dir()          # data/live/ for the live set (BOTH mode)
     bus, store, specs = MemoryBus(), BarStore(), read_specs(D)
     pf = Portfolio(1.0)
     if not sync_portfolio(pf, FILES, specs):
@@ -30,7 +30,7 @@ async def main():
     llm = ClaudeLLM(s.anthropic_api_key, Spend(data / "ai_spend_own.json", 2.0)) if s.anthropic_api_key else None
     if llm is None:
         sys.exit("No API key in .env - the AI reviewer is required. Stopping.")
-    engine = RiskEngine(RiskLimits(max_risk_pct=0.5), data / "own_risk_state.json", data / "KILL")
+    engine = RiskEngine(RiskLimits(max_risk_pct=0.5), data / "own_risk_state.json", ROOT / "data" / "KILL")
     feed = Mt5FileFeed(bus, store, D)
     spreads = {}
 

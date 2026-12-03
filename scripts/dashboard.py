@@ -412,7 +412,7 @@ class H(BaseHTTPRequestHandler):
             try:
                 n = min(int(self.headers.get("Content-Length") or 0), 2000)
                 d = json.loads(self.rfile.read(n) or b"{}")
-                if not isinstance(d, dict) or d.get("target") not in ("demo", "live"):
+                if not isinstance(d, dict) or d.get("target") not in ("demo", "live", "both"):
                     raise ValueError
                 ok, why = switch_account(d["target"], str(d.get("confirm", ""))[:20])
             except (ValueError, OSError):

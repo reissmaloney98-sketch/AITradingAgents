@@ -14,7 +14,7 @@ SCRIPTS="dashboard demo_run demo_own news_agent"
 mkdir -p "$ROOT/logs"
 cd "$ROOT" || exit 1
 
-is_running() { pgrep -f "scripts/$1.py" >/dev/null 2>&1; }
+is_running() { pgrep -f "scripts/$1.py$" >/dev/null 2>&1; }          # the normal set only; the live set (BOTH mode) is "scripts/x.py live"
 
 start_one() {
   s="$1"
@@ -30,7 +30,7 @@ write_status() {
   {
     echo "bot status $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
     for s in $SCRIPTS; do
-      pids=$(pgrep -f "scripts/$s.py" | tr '\n' ' ')
+      pids=$(pgrep -f "scripts/$s.py( live)?$" | tr '\n' ' ')
       if [ -n "$pids" ]; then echo "$s: RUNNING pid $pids"; else echo "$s: STOPPED"; fi
     done
     if lsof -nP -iTCP:8765 -sTCP:LISTEN >/dev/null 2>&1; then echo "dashboard port 8765: listening"; else echo "dashboard port 8765: not listening"; fi
@@ -57,11 +57,11 @@ while true; do
               WINEPREFIX="$HOME/Library/Application Support/net.metaquotes.wine.metatrader5" nohup "/Applications/MetaTrader 5.app/Contents/SharedSupport/wine/bin/wine" "C:\\Program Files\\MetaTrader 5\\terminal64.exe" >/dev/null 2>&1 &
               echo "live MT5 launched"
             fi ;;
-          start) for s in $SCRIPTS; do start_one "$s"; done ;;
+          start) for s in $SCRIPTS; do start_one "$s"; done; "$ROOT/.venv/bin/python" -m tsys.trading_mode ensure-live ;;
           restart)
-            for s in $SCRIPTS; do pkill -f "scripts/$s.py" 2>/dev/null; done
+            for s in $SCRIPTS; do pkill -f "scripts/$s.py( live)?$" 2>/dev/null; done
             sleep 3
-            for s in $SCRIPTS; do start_one "$s"; done ;;
+            for s in $SCRIPTS; do start_one "$s"; done; "$ROOT/.venv/bin/python" -m tsys.trading_mode ensure-live ;;
         esac
       } >> "$LOG" 2>&1
       sleep 4

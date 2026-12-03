@@ -166,11 +166,11 @@ td{padding:7px 6px;border-bottom:1px solid #ffffff0a;font-family:var(--mono);whi
  <div class="col" id="colL">
   <section class="panel" data-panel="acct" id="acPanel" style="--acc:var(--red)" hidden>
    <div class="ph"><h2>Agents account</h2><div class="r" id="acChip"></div></div>
-   <div class="swrow" style="grid-template-columns:1fr 1fr" role="radiogroup" aria-label="Which account the agents trade">
-    <button class="swb acb" data-a="demo" role="radio">Demo</button><button class="swb acb live" data-a="live" role="radio">Live</button>
+   <div class="swrow" style="grid-template-columns:1fr 1fr 1fr" role="radiogroup" aria-label="Which account the agents trade">
+    <button class="swb acb" data-a="demo" role="radio">Demo</button><button class="swb acb live" data-a="live" role="radio">Live</button><button class="swb acb live" data-a="both" role="radio">Demo + Live</button>
    </div>
    <div id="acConfirm" hidden style="margin:2px 0 8px">
-    <div class="swnote" style="color:var(--red);margin-bottom:6px"><b>Real money.</b> The agents will open real trades on your live account. Type <b>LIVE</b> to confirm.</div>
+    <div class="swnote" style="color:var(--red);margin-bottom:6px"><b>Real money.</b> The agents will open real trades on your live account (with Demo + Live, on the demo account too). Type <b>LIVE</b> to confirm.</div>
     <div style="display:flex;gap:6px"><input id="acWord" autocomplete="off" placeholder="Type LIVE" style="flex:1;min-width:0;font:700 13px var(--mono);background:#0b0d12;color:var(--txt);border:1px solid #7a2232;border-radius:8px;padding:8px"><button class="btn acc" id="acGo">Go live</button><button class="btn" id="acNo">Cancel</button></div>
    </div>
    <div class="swnote" id="acNote"></div>
@@ -474,19 +474,21 @@ document.addEventListener("click",async e=>{const b=e.target.closest(".swb[data-
  const body={agents:m!=="copier",copier:m!=="agents"};document.querySelectorAll(".swb[data-m]").forEach(x=>x.disabled=true);
  try{const r=await fetch("/api/trading-mode",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(j.ok)renderSwitch({available:true,...j})}catch(_){}
  document.querySelectorAll(".swb[data-m]").forEach(x=>x.disabled=false)});
-function renderAcct(w){const p=$("acPanel");if(!p)return;if(!w||SAMPLE){p.hidden=true;return}p.hidden=false;const live=w.account==="live";
+var PENDING_ACCT="live";
+function renderAcct(w){const p=$("acPanel");if(!p)return;if(!w||SAMPLE){p.hidden=true;return}p.hidden=false;const live=w.account==="live",both=w.account==="both";
  document.querySelectorAll(".acb").forEach(b=>{const on=b.dataset.a===w.account;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")});
- $("acChip").innerHTML=`<span class="chip ${live?"r":"g"}">${live?"LIVE · REAL MONEY":"DEMO"}</span>`;
+ $("acChip").innerHTML=`<span class="chip ${live||both?"r":"g"}">${both?"DEMO + LIVE · REAL MONEY":live?"LIVE · REAL MONEY":"DEMO"}</span>`;
  const r=w.restart||{};let t=r.busy?"Restarting the agents on the new account… ":"";
- if(live)t+="The agents trade your LIVE account. Demo switches back straight away. ";
+ if(both)t+="Two sets of agents run side by side: one on the DEMO account, one on your LIVE account (real money). The copier copies to both. Demo switches back straight away. ";
+ else if(live)t+="The agents trade your LIVE account. Demo switches back straight away. ";
  else t+=w.live_ready?"Live account ready: TSYS_Exec 1.40 with AllowLive on. ":"Live is locked: "+(w.live_why||[]).join("; ")+". ";
  $("acNote").textContent=t+"Open trades keep their stop loss and take profit either way.";}
 async function acSend(target,confirm){document.querySelectorAll(".acb,#acGo").forEach(x=>x.disabled=true);
  try{const r=await fetch("/api/agents-account",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target,confirm})});const j=await r.json();
   if(j.ok){$("acConfirm").hidden=true;$("acWord").value="";renderAcct(j)}else{$("acNote").textContent="Not switched: "+(j.why||"error")}}catch(_){$("acNote").textContent="Not switched: dashboard not reachable"}
  document.querySelectorAll(".acb,#acGo").forEach(x=>x.disabled=false)}
-document.addEventListener("click",e=>{const b=e.target.closest(".acb");if(b){if(b.dataset.a==="demo")acSend("demo","");else{$("acConfirm").hidden=false;$("acWord").focus()}return}
- if(e.target.id==="acGo")acSend("live",$("acWord").value);if(e.target.id==="acNo"){$("acConfirm").hidden=true;$("acWord").value=""}});
+document.addEventListener("click",e=>{const b=e.target.closest(".acb");if(b){if(b.dataset.a==="demo")acSend("demo","");else{PENDING_ACCT=b.dataset.a;$("acConfirm").hidden=false;$("acWord").focus()}return}
+ if(e.target.id==="acGo")acSend(PENDING_ACCT||"live",$("acWord").value);if(e.target.id==="acNo"){$("acConfirm").hidden=true;$("acWord").value=""}});
 function render(s){CUR_STATE=s;renderSwitch(s.switch);renderAcct(s.switch);const a=s.account||{},D=s.deals||{},T=D.today||{},pos=a.positions||[];
  // header chips
  $("cConn").textContent="SERVER OK";$("cConn").className="chip g";

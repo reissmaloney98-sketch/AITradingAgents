@@ -17,9 +17,8 @@ BOT_LOG = Path.home() / "Downloads/bridge_log.txt"
 
 async def main():
     s = get_settings()
-    data = ROOT / "data"
-    data.mkdir(exist_ok=True)
-    engine = RiskEngine(RiskLimits(max_risk_pct=1.5), data / "demo_risk_state.json", data / "KILL")
+    data = trading_mode.data_dir()          # data/live/ for the live set (BOTH mode)
+    engine = RiskEngine(RiskLimits(max_risk_pct=1.5), data / "demo_risk_state.json", ROOT / "data" / "KILL")
     llm = ClaudeLLM(s.anthropic_api_key, Spend(data / "ai_spend.json", s.ai_monthly_cap_usd)) if s.anthropic_api_key else None
     r = DemoRunner(DEMO_FILES, engine, llm, data, risk_pct=1.5)
     print("Demo agents running. Following Trading Central FX from", BOT_LOG, "-> DEMO only. Ctrl+C to stop.", flush=True)

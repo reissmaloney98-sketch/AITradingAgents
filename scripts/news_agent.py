@@ -21,8 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tsys.news.settings import LIVE_PHRASE, NewsSettings  # noqa: E402
 
-DATA = ROOT / "data"
-DATA.mkdir(exist_ok=True)
+from tsys import trading_mode as _tm  # noqa: E402
+DATA = _tm.data_dir()                       # data/live/ for the live set (BOTH mode)
+KILL_FILE = ROOT / "data" / "KILL"          # one kill switch for both sets
 
 
 def files_dir(s: NewsSettings) -> Path:
@@ -136,7 +137,7 @@ async def main(s: NewsSettings):
     llm = ClaudeLLM(key, Spend(DATA / "ai_spend_news.json", s.ai_cap_usd))
     desks, learn, guard = Desks(llm), Learning(DATA), NewsGuard(s, DATA)
     market = Market(store, lambda: feed.quotes, specs)
-    engine = RiskEngine(RiskLimits(max_risk_pct=s.risk_pct, max_spread_mult=s.max_spread_mult), DATA / "news_risk_state.json", DATA / "KILL")
+    engine = RiskEngine(RiskLimits(max_risk_pct=s.risk_pct, max_spread_mult=s.max_spread_mult), DATA / "news_risk_state.json", KILL_FILE)
     pf = Portfolio(1.0)
     hist = defaultdict(lambda: deque(maxlen=1500))
     normal = {}
