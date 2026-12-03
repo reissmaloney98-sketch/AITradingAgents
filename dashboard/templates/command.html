@@ -76,6 +76,19 @@ main{position:relative;z-index:1;display:grid;gap:14px;padding:14px 18px 80px;
 .pricehdr .d{font:700 13px var(--mono)}
 .chartwrap{position:relative;height:300px;border-radius:10px;overflow:hidden;background:#06070a;border:1px solid var(--line)}
 canvas{display:block;width:100%;height:100%}
+.chartwrap.lens{height:340px}
+#lensHud{position:absolute;left:8px;top:8px;width:196px;padding:8px 10px 7px;background:rgba(5,9,15,.62);border:1px solid #1d3a55;border-radius:8px;font:10.5px/1.45 ui-monospace,Menlo,monospace;color:#9fb3c8;backdrop-filter:blur(3px);box-shadow:0 0 18px #3aa8ff1f inset,0 0 14px #0008;pointer-events:none;z-index:2}
+#lensHud:before,#lensHud:after{content:"";position:absolute;width:9px;height:9px;border:1.5px solid #3aa8ff}
+#lensHud:before{left:-1px;top:-1px;border-right:0;border-bottom:0}#lensHud:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+#lensHud .lh{display:flex;justify-content:space-between;color:#3aa8ff;font-weight:700;letter-spacing:.12em;margin-bottom:4px}
+#lensHud .lh i{width:6px;height:6px;border-radius:50%;background:#2bff88;box-shadow:0 0 8px #2bff88;display:inline-block;margin-right:5px;animation:pulse 1.6s infinite}
+#lensHud .lr{display:flex;justify-content:space-between}#lensHud b{color:#e8eef7;font-weight:700}
+#lensHud .lm{position:relative;height:6px;margin:6px 0 3px;border-radius:3px;background:linear-gradient(90deg,#ff3b5c,#2a3240 50%,#2bff88);opacity:.9}
+#lensHud .lm s{position:absolute;top:-3px;width:2px;height:12px;background:#fff;box-shadow:0 0 8px #fff;transition:left .6s}
+#lensHud .lf{color:#56657a;font-size:9px;margin-top:3px;letter-spacing:.04em}
+.lensScan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0,#3aa8ff14 50%,transparent 100%);background-size:30% 100%;background-repeat:no-repeat;animation:lensSweep 7s linear infinite;z-index:1}
+@keyframes lensSweep{from{background-position:-40% 0}to{background-position:140% 0}}
+@media (prefers-reduced-motion:reduce){.lensScan{display:none}}
 .chartmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:20px;font-size:13px}
 /* network */
 #net{width:100%;height:auto;display:block}
@@ -211,10 +224,10 @@ td{padding:7px 6px;border-bottom:1px solid #ffffff0a;font-family:var(--mono);whi
 
  <div class="col" id="colC">
   <section class="panel" data-panel="chart" style="--acc:var(--org)">
-   <div class="ph"><h2>Market</h2><div class="r"><span id="chartTag"></span><button class="sym" data-tf="M15">M15</button><button class="sym" data-tf="H1">H1</button></div></div>
+   <div class="ph"><h2>Market</h2><div class="r"><span id="chartTag"></span><button class="sym" id="lensBtn" title="AI Lens: a visual indicator for you. The agents do not use it.">&#9672; AI Lens</button><button class="sym" data-tf="M15">M15</button><button class="sym" data-tf="H1">H1</button></div></div>
    <div class="symbar" id="symbar"></div>
    <div class="pricehdr"><span class="p" id="px">–</span><span class="d" id="pxd"></span><span class="mutd mono" style="font-size:12px" id="pxs"></span></div>
-   <div class="chartwrap"><canvas id="cv"></canvas><div class="chartmsg" id="chartMsg">Waiting for price data from MT5…</div></div>
+   <div class="chartwrap" id="cwrap"><canvas id="cv"></canvas><div class="lensScan hidden" id="lensScan"></div><div id="lensHud" class="hidden"></div><div class="chartmsg" id="chartMsg">Waiting for price data from MT5…</div></div>
   </section>
   <section class="panel" data-panel="network" style="--acc:var(--red)">
    <div class="ph"><h2>Agent network · shared intelligence</h2><div class="r"><span class="mutd mono" style="font-size:11px">pulses = real messages between agents</span></div></div>
@@ -411,6 +424,29 @@ let MK={quotes:{},bars:{}},BARS=[],SYM="",TF="M15",chartSample=false;
 const cv=$("cv"),ctx=cv.getContext("2d");
 function fitCanvas(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return null;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);return[r.width,r.height,x]}
 function digits(p){return p>=1000?2:p>=20?3:5}
+/* ---------- AI Lens: a VISUAL indicator for the person watching. Computed from the same closed MT5 bars.
+   Nothing here is sent to the agents, the risk engine or MT5: it only draws on this chart. ---------- */
+function lensCalc(B){const n=B.length,C=B.map(b=>b[4]),H=B.map(b=>b[2]),L=B.map(b=>b[3]);
+ const ema=(a,p)=>{const k=2/(p+1),o=[];let e=a[0];for(const v of a){e=v*k+e*(1-k);o.push(e)}return o};
+ const wil=(a,p)=>{const o=[];let m=a[0];a.forEach((v,i)=>{m=i?m+(v-m)/p:v;o.push(m)});return o};
+ const tr=B.map((b,i)=>i?Math.max(H[i]-L[i],Math.abs(H[i]-C[i-1]),Math.abs(L[i]-C[i-1])):H[i]-L[i]);
+ const e21=ema(C,21),e55=ema(C,55),atr=wil(tr,10),m=ema(C,12).map((v,i)=>v-ema(C,26)[i]),sg=ema(m,9),hist=m.map((v,i)=>v-sg[i]);
+ const up=C.map((c,i)=>i?Math.max(c-C[i-1],0):0),dn=C.map((c,i)=>i?Math.max(C[i-1]-c,0):0),au=wil(up,14),ad=wil(dn,14),rsi=au.map((u,i)=>ad[i]?100-100/(1+u/ad[i]):50);
+ const pdm=H.map((h,i)=>{if(!i)return 0;const u=h-H[i-1],d=L[i-1]-L[i];return u>d&&u>0?u:0}),mdm=H.map((h,i)=>{if(!i)return 0;const u=h-H[i-1],d=L[i-1]-L[i];return d>u&&d>0?d:0});
+ const a14=wil(tr,14),pdi=wil(pdm,14).map((v,i)=>a14[i]?100*v/a14[i]:0),mdi=wil(mdm,14).map((v,i)=>a14[i]?100*v/a14[i]:0);
+ const adx=wil(pdi.map((p,i)=>p+mdi[i]?100*Math.abs(p-mdi[i])/(p+mdi[i]):0),14);
+ const st=[],dir=[];let fu=0,fl=0,d=1;for(let i=0;i<n;i++){const mid=(H[i]+L[i])/2,bu=mid+3*atr[i],bl=mid-3*atr[i];
+  fu=i&&(bu<fu||C[i-1]>fu)?bu:(i?fu:bu);fl=i&&(bl>fl||C[i-1]<fl)?bl:(i?fl:bl);if(i){if(d===1&&C[i]<fl)d=-1;else if(d===-1&&C[i]>fu)d=1}dir.push(d);st.push(d===1?fl:fu)}
+ const sgn=v=>v>0?1:v<0?-1:0;
+ const score=C.map((c,i)=>Math.round(100*(sgn(e21[i]-e55[i])+dir[i]+sgn(hist[i])+(rsi[i]>55?1:rsi[i]<45?-1:0)+(adx[i]>20?sgn(pdi[i]-mdi[i]):0))/5));
+ const sig=C.map((c,i)=>i>55&&dir[i]!==dir[i-1]&&sgn(score[i])===dir[i]&&Math.abs(score[i])>=40?dir[i]:0);
+ const win=atr.slice(-100),pct=win.filter(v=>v<=atr[n-1]).length/win.length;
+ return{e21,e55,st,dir,score,sig,rsi,adx,pct}}
+let LENS=false;
+function lensHud(Lz){const hud=$("lensHud");if(!LENS||!Lz){hud.classList.add("hidden");return}hud.classList.remove("hidden");const i=Lz.score.length-1,s=Lz.score[i],adx=Lz.adx[i],r=Lz.rsi[i];
+ const bias=s>=40?"BULLISH":s<=-40?"BEARISH":"NEUTRAL",bc=s>=40?"#2bff88":s<=-40?"#ff3b5c":"#9fb3c8",reg=adx>25?"TRENDING":adx<18?"RANGING":"BUILDING",vol=Lz.pct<.2?"SQUEEZE":Lz.pct>.8?"EXPANDING":"NORMAL";
+ let last=-1;for(let k=i;k>=0;k--)if(Lz.sig[k]){last=k;break}const ago=last<0?"none in view":`${Lz.sig[last]>0?"BUY":"SELL"} · ${i-last} bars`;
+ hud.innerHTML=`<div class="lh"><span><i></i>AI LENS</span><span>${esc(TF)}</span></div><div class="lr"><span>BIAS</span><b style="color:${bc}">${bias} ${s>0?"+":""}${s}</b></div><div class="lm"><s style="left:calc(${(s+100)/2}% - 1px)"></s></div><div class="lr"><span>REGIME</span><b>${reg} · ADX ${adx.toFixed(0)}</b></div><div class="lr"><span>MOMENTUM</span><b>RSI ${r.toFixed(0)}</b></div><div class="lr"><span>VOLATILITY</span><b>${vol}</b></div><div class="lr"><span>LAST</span><b>${ago}</b></div><div class="lf">VISUAL ONLY · AGENTS IGNORE IT</div>`}
 function drawChart(){const F=fitCanvas(cv);if(!F)return;const[w,h,x]=F;x.clearRect(0,0,w,h);
  if(!BARS.length){$("chartMsg").classList.remove("hidden");return}$("chartMsg").classList.add("hidden");
  const bars=BARS.slice(-Math.max(30,Math.floor((w-60)/7))),pad=8,R=58,cw=(w-R-pad)/bars.length;
@@ -420,11 +456,22 @@ function drawChart(){const F=fitCanvas(cv);if(!F)return;const[w,h,x]=F;x.clearRe
  const sp=(hi-lo)||1;lo-=sp*.06;hi+=sp*.06;const Y=v=>pad+(hi-v)/(hi-lo)*(h-2*pad-14);
  x.strokeStyle="#ffffff0d";x.lineWidth=1;x.font="10px ui-monospace,Menlo,monospace";x.fillStyle="#5b6577";const dg=digits(hi);
  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);x.beginPath();x.moveTo(0,y);x.lineTo(w-R,y);x.stroke();x.fillText(v.toFixed(dg),w-R+6,y+3)}
+ const Lz=LENS&&BARS.length>=60?lensCalc(BARS):null,off=BARS.length-bars.length;lensHud(Lz);
+ if(Lz){for(let i=1;i<bars.length;i++){const a=off+i-1,b2=off+i,xa=pad+(i-1)*cw+cw/2,xb=pad+i*cw+cw/2,bull=Lz.e21[b2]>=Lz.e55[b2];
+   x.fillStyle=bull?"rgba(43,255,136,.10)":"rgba(255,59,92,.10)";x.beginPath();x.moveTo(xa,Y(Lz.e21[a]));x.lineTo(xb,Y(Lz.e21[b2]));x.lineTo(xb,Y(Lz.e55[b2]));x.lineTo(xa,Y(Lz.e55[a]));x.closePath();x.fill()}
+  x.lineWidth=1;x.strokeStyle="rgba(58,168,255,.35)";x.beginPath();bars.forEach((_,i)=>{const xx=pad+i*cw+cw/2,v=Lz.e55[off+i];i?x.lineTo(xx,Y(v)):x.moveTo(xx,Y(v))});x.stroke()}
  // EMA20
  let k=2/21,e=bars[0][4],ema=[];for(const b of bars){e=b[4]*k+e*(1-k);ema.push(e)}
  bars.forEach((b,i)=>{const xx=pad+i*cw+cw/2,up=b[4]>=b[1],c=up?"#2bff88":"#ff3b5c";x.strokeStyle=c;x.fillStyle=c;x.beginPath();x.moveTo(xx,Y(b[2]));x.lineTo(xx,Y(b[3]));x.stroke();
   const y1=Y(Math.max(b[1],b[4])),y2=Y(Math.min(b[1],b[4]));x.globalAlpha=up?.85:.85;x.fillRect(xx-Math.max(1,cw*.32),y1,Math.max(2,cw*.64),Math.max(1,y2-y1));x.globalAlpha=1});
  x.strokeStyle="#ff9a2e";x.lineWidth=1.4;x.beginPath();ema.forEach((v,i)=>{const xx=pad+i*cw+cw/2;i?x.lineTo(xx,Y(v)):x.moveTo(xx,Y(v))});x.stroke();
+ if(Lz){x.save();x.lineWidth=2;x.shadowBlur=10;for(let i=1;i<bars.length;i++){const a=off+i-1,b2=off+i;if(Lz.dir[a]!==Lz.dir[b2])continue;const c=Lz.dir[b2]>0?"#00e5ff":"#ff2fd6";
+   x.strokeStyle=c;x.shadowColor=c;x.beginPath();x.moveTo(pad+(i-1)*cw+cw/2,Y(Lz.st[a]));x.lineTo(pad+i*cw+cw/2,Y(Lz.st[b2]));x.stroke()}
+  for(let i=0;i<bars.length;i++){const s=Lz.sig[off+i];if(!s)continue;const xx=pad+i*cw+cw/2,b=bars[i],c=s>0?"#2bff88":"#ff3b5c",yy=s>0?Y(b[3])+14:Y(b[2])-14;
+   const g=x.createLinearGradient(0,yy,0,s>0?0:h);g.addColorStop(0,s>0?"rgba(43,255,136,.22)":"rgba(255,59,92,.22)");g.addColorStop(1,"rgba(0,0,0,0)");x.shadowBlur=0;x.fillStyle=g;x.fillRect(xx-cw*.45,s>0?0:yy,cw*.9,s>0?yy:h-yy);
+   x.shadowBlur=14;x.shadowColor=c;x.fillStyle=c;x.beginPath();if(s>0){x.moveTo(xx,yy-7);x.lineTo(xx-6,yy+4);x.lineTo(xx+6,yy+4)}else{x.moveTo(xx,yy+7);x.lineTo(xx-6,yy-4);x.lineTo(xx+6,yy-4)}x.closePath();x.fill();
+   x.shadowBlur=0;x.font="bold 9px ui-monospace,Menlo,monospace";x.fillText(s>0?"BUY":"SELL",xx-10,s>0?yy+15:yy-9)}
+  x.restore()}
  const line=(v,col,label,dash)=>{const y=Y(v);x.setLineDash(dash||[]);x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(w-R,y);x.stroke();x.setLineDash([]);x.fillStyle=col;x.fillRect(w-R,y-8,R,16);x.fillStyle="#07080b";x.font="bold 10px ui-monospace,Menlo,monospace";x.fillText(label,w-R+4,y+3.5)};
  for(const p of pos){if(+p.open)line(+p.open,"#3aa8ff",p.side+" "+(+p.open).toFixed(dg),[4,3]);if(+p.sl)line(+p.sl,"#ff3b5c","SL "+(+p.sl).toFixed(dg),[2,3]);if(+p.tp)line(+p.tp,"#2bff88","TP "+(+p.tp).toFixed(dg),[2,3])}
  const last=q?q.bid:bars[bars.length-1][4];line(last,"#ffd23f",last.toFixed(dg));
@@ -441,6 +488,8 @@ function renderSymbols(){const syms=[...new Set([...Object.keys(MK.bars||{}),...
  $("symbar").innerHTML=syms.length?syms.map(s=>`<button class="sym ${s===SYM?"on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join(""):'<span class="mutd" style="font-size:12px">No instruments yet. Attach TSYS_Data to a chart in MT5 (manual section 10).</span>';
  $("symbar").querySelectorAll("button").forEach(b=>b.onclick=()=>{SYM=b.dataset.s;PREF.symbol=SYM;savePrefs();renderSymbols();loadBars()})}
 document.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{TF=b.dataset.tf;PREF.tf=TF;savePrefs();paintTF();loadBars()});
+function paintLens(){$("lensBtn").classList.toggle("on",LENS);$("cwrap").classList.toggle("lens",LENS);$("lensScan").classList.toggle("hidden",!LENS);if(!LENS)$("lensHud").classList.add("hidden")}
+$("lensBtn").onclick=()=>{LENS=!LENS;PREF.lens=LENS;try{localStorage.setItem("tsys_lens",LENS?"1":"0")}catch(e){}savePrefs();paintLens();drawChart()};
 function paintTF(){document.querySelectorAll("[data-tf]").forEach(b=>b.classList.toggle("on",b.dataset.tf===TF))}
 async function loadMarket(){if(SAMPLE)return;try{MK=await(await fetch("/api/market")).json()}catch(e){return}renderSymbols();priceHeader();drawChart()}
 async function loadBars(){if(SAMPLE)return;chartSample=false;$("chartTag").innerHTML="";if(!SYM){BARS=[];drawChart();return}
@@ -658,7 +707,7 @@ $("sampleBtn").onclick=function(){if(SAMPLE)return;SAMPLE=true;document.body.sty
   ({MK,BARS,SYM,after,seen,busLines,total,prevDec}=keep);for(const id in act)act[id]={t:0,task:"",upd:"",err:""};chartSample=false;$("chartTag").innerHTML="";primed=false;renderSymbols();loadBars();poll()},52000)};
 
 /* ---------- start ---------- */
-(async function(){await loadPrefs();TF=PREF.tf||"M15";paintTF();applyPanels();buildDrawer();await poll();await loadMarket();await loadBars();
+(async function(){await loadPrefs();TF=PREF.tf||"M15";LENS=PREF.lens===true;try{const v=localStorage.getItem("tsys_lens");if(v!==null)LENS=v==="1"}catch(e){}paintLens();paintTF();applyPanels();buildDrawer();await poll();await loadMarket();await loadBars();
  setInterval(poll,2000);setInterval(loadMarket,5000);setInterval(loadBars,30000)})();
 </script>
 <!-- Trading results link: opens the public results page; shows NEW when a newer update is published. Read-only, sends nothing about this computer. -->

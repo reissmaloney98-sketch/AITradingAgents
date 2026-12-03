@@ -580,6 +580,7 @@ The page reloads in the layout you picked, and it opens in that layout every tim
 - **Account and risk:** balance, equity, open and today's profit or loss, open positions and lots, positions without a stop, blocked versus placed ideas, and AI spend this month.
 - **Signals and decisions, open positions, recent trades, equity curve and message bus:** the same records the Classic layout uses.
 - **Sample run:** press **Sample run** to watch a scripted example before anything is connected. A yellow **SAMPLE RUN · SIMULATED DATA · NOTHING IS TRADED** banner shows the whole time, the prices are marked **SIMULATED PRICES**, nothing is sent to MT5 and nothing is saved. After about 25 seconds your real data comes back.
+- **AI Lens (visual only):** press **◈ AI Lens** above the chart to overlay a trend cloud (21 and 55 EMA), a neon ATR trailing line, BUY/SELL marks where at least three of five measures agree, and a panel with the bias score, regime, RSI and volatility. It is calculated from your MT5 bars inside the dashboard only. The agents never use it, and its marks are not predictions: in our 2-year test on 19 markets they were break-even to slightly negative after costs.
 - **Panels:** press **Panels** to hide or show any panel. Your choice is remembered for this layout only.
 
 Nothing on either layout is invented. If a panel shows dashes or "waiting", the matching part of the system isn't running yet (see section 21).

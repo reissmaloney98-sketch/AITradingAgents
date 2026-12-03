@@ -295,6 +295,8 @@ def save_prefs(new: dict) -> dict:
                 keep["symbol"] = cfg["symbol"]
             if cfg.get("tf") in ("M15", "H1"):
                 keep["tf"] = cfg["tf"]
+            if isinstance(cfg.get("lens"), bool):
+                keep["lens"] = cfg["lens"]
             lay[tid] = keep
     tmp = PREFS.with_suffix(".tmp")
     tmp.write_text(json.dumps(cur, indent=1))
